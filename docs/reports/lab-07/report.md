@@ -890,7 +890,15 @@ These are conclusions grounded in commits/logs, not a quotation of newly confirm
 
 <!-- PDF page 35 /D -->
 ## D6. Contributions and AI use
-**นายสิริกร ฝันนิมิตร /67070507215 /TH-038**, solo with instructor permission, directed requirements and implementation, reviewed AI-assisted work and checked recorded results. The earlier student-confirmed factual declaration is retained: AI tools assisted analysis, implementation, tests and report preparation. **ChatGPT and Codex** assisted these tasks. Reviews by thananun-7203 and original Lab6 UAT retain their actual attribution. No new student confirmation or long personal reflection is claimed.
+| Contributor | Role and actual contribution | Evidence/reference |
+|---|---|---|
+| นายสิริกร ฝันนิมิตร /67070507215 /TH-038 | Solo student with instructor permission; directed requirements and implementation, reviewed AI-assisted work and checked recorded results. | Recorded student-confirmed contribution declaration; B1 chronology (page11); original D6 at2bf1aba. |
+| thananun-7203 | External independent peer reviewer for PR50, PR51 and PR52; external review, not team membership or implementation authorship. | PR50 reviewed c7f1c88, PR51 b7cbdd1, PR52 cc4b732; actual review excerpts on pages10,20,22. |
+
+
+**AI use:** The earlier student-confirmed factual declaration is retained: AI tools assisted analysis, implementation, tests and report preparation. **ChatGPT and Codex** assisted these tasks. No new student confirmation or long personal reflection is claimed.
+
+**Historical Lab6 UAT:** retains its original attribution and43aa8d7 retest version, separately from the contribution table and Lab7 peer source reviews. No new independent live UAT is claimed.
 
 ## D7. Limitations and remaining actions
 

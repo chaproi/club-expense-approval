@@ -2,13 +2,13 @@
   "date": "2026-11-28 Asia/Bangkok",
   "release": "c259afe45eb49311c1f7bb9e166c4443041b9b82",
   "pages": 35,
-  "pdfSha256": "a7e0ca380a27e5389810885fdb28f4393919c92d671970aa3634c07f5f3d7318",
-  "sourceSha256": "f48a819eb8e008319421ad18aa53c025cf2c0ed425972b44db04b9ace80242c1",
+  "pdfSha256": "026ceac6ea92459056dcf2de9a0bf9bd05eeb55617576e51ae8e58f32a060949",
+  "sourceSha256": "beb382161813470125c04d8cbfe822394eeacc14e1ae5ac7c0f488503766c577",
   "fonts": [
     {
       "name": "AAAAAA+Tahoma",
       "format": "ttf",
-      "embeddedBytes": 206432
+      "embeddedBytes": 207332
     },
     {
       "name": "BAAAAA+Tahoma-Bold",
@@ -233,16 +233,19 @@
     },
     {
       "page": 35,
-      "textCharacters": 2251,
+      "textCharacters": 2769,
       "raster": "page-35.png",
-      "sha256": "1212502fdd370f7f2e5c14567ddf8530f190ff133e5ae659352e948b98ff2acb"
+      "sha256": "6a07c1b9e38df419adecb2b6741884421556c5e3d0b721ae730e409d74da2e28"
     }
   ],
   "links": 25,
   "structuralIssues": [],
   "visualInspection": {
     "result": "PASS",
-    "pagesIndividuallyInspected": [
+    "changedRenderedPagesInspected": [
+      35
+    ],
+    "unchangedPriorReviewedPages": [
       1,
       2,
       3,
@@ -276,23 +279,34 @@
       31,
       32,
       33,
-      34,
-      35
+      34
     ],
+    "priorVisualReviewCommit": "2bf1abab7f74f96bd40f9cb83d9ccf5c7d5abeb5",
+    "comparison": "Pages1-34 have identical raster hashes to prior inspected PDF; only page35 changed. Pagination remains35.",
     "checks": [
-      "Readable Thai identity and embedded fonts",
-      "All tables/code/logs/screenshots readable without clipping",
-      "Verbatim excerpts distinct from author summary/disposition",
-      "Actual A-D weights25/50/15/10 and35-page navigation",
-      "17 resolved internal destinations and correctly captioned evidence",
-      "No credentials visible in retained screenshots"
+      "Contribution table headers/roles/reference wrapping readable",
+      "Thai contributor name/student ID/team readable",
+      "AI declaration and historical Lab6 UAT separate",
+      "No clipped content, overlap or footer collision",
+      "Earlier four corrections/navigation/metrics/qualifications unchanged"
     ],
-    "qualification": "AI visual QA; no new student/peer/live/submission acceptance"
+    "qualification": "AI visual QA of changed page; prior visual evidence reused only for byte-identical rendered pages. No acceptance decision."
   },
-  "historicalQaCommit": "ba14511a728c0afc55a44d293629adde84ad0126",
+  "historicalQaCommit": "2bf1abab7f74f96bd40f9cb83d9ccf5c7d5abeb5",
   "correctionAttempts": [
     "Collector initially selected wrong Markdown row split index; fixed extraction and required exact source substrings",
     "First quotation validator compared raw multi-line Markdown despite added blockquote prefixes; retained exact source check and normalized rendered-word check",
     "Bold inline code in review excerpts produced synthetic Type3 glyph fonts; identified actual path spans, set regular embedded Mono style and regenerated. Final four font programs embedded; no glyph issues."
-  ]
+  ],
+  "contributionTable": {
+    "specification": "Lab7 section4.2",
+    "page": 35,
+    "columns": [
+      "Contributor",
+      "Role and actual contribution",
+      "Evidence/reference"
+    ],
+    "rows": 2,
+    "paginationChanged": false
+  }
 }

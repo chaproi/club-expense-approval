@@ -179,8 +179,8 @@
     },
     {
       "path": "docs/reports/lab-07/output/pdf/club-expense-approval-lab7.pdf",
-      "bytes": 816628,
-      "sha256": "a7e0ca380a27e5389810885fdb28f4393919c92d671970aa3634c07f5f3d7318"
+      "bytes": 822723,
+      "sha256": "026ceac6ea92459056dcf2de9a0bf9bd05eeb55617576e51ae8e58f32a060949"
     },
     {
       "path": "docs/reports/lab-07/pages.json",
@@ -189,18 +189,18 @@
     },
     {
       "path": "docs/reports/lab-07/pdf-qa.json",
-      "bytes": 8687,
-      "sha256": "3b3a2129faa69e76d1627860802a05c42635cd3142f18522d9fe81b26dafb555"
+      "bytes": 9191,
+      "sha256": "7924c393934273bac21259c804b561e82d5b00475ad7004c550f92f07fd11d97"
     },
     {
       "path": "docs/reports/lab-07/README.md",
-      "bytes": 6474,
-      "sha256": "da5cc35c1bd23c13ac0f87f892b69460bd64ba1babc4c693f886ae66ec8b2efa"
+      "bytes": 7514,
+      "sha256": "362f0f18eb9f91f062c0088f5e4f361f2affc74c1817179f61e4d2d7f109789b"
     },
     {
       "path": "docs/reports/lab-07/report.md",
-      "bytes": 70791,
-      "sha256": "f48a819eb8e008319421ad18aa53c025cf2c0ed425972b44db04b9ace80242c1"
+      "bytes": 71362,
+      "sha256": "beb382161813470125c04d8cbfe822394eeacc14e1ae5ac7c0f488503766c577"
     },
     {
       "path": "docs/reports/lab-07/review-corroboration-2026-11-28.json",
@@ -209,8 +209,8 @@
     },
     {
       "path": "docs/reports/lab-07/scripts/assemble-packet.py",
-      "bytes": 68618,
-      "sha256": "e5fb54e832eb3b7e1ff30e033dbd1e03323dadc89361be381a8e7375f2bf1ee2"
+      "bytes": 69192,
+      "sha256": "23425faface6f5a7a2e9ccb0b8576d7e49009c5b4681f66685348bb1f3d1b2a2"
     },
     {
       "path": "docs/reports/lab-07/scripts/collect-corrections.py",
@@ -229,8 +229,8 @@
     },
     {
       "path": "docs/reports/lab-07/scripts/validate-packet.py",
-      "bytes": 7580,
-      "sha256": "7a37b3ca5a1d572b213e4cca888b55e8b59f7098db72ada7a369124dceb3bf5d"
+      "bytes": 8438,
+      "sha256": "2b705a7e6a918eb1f4dcf7a1d432efdd28fa6ca1920c29147da217a7a4aba37a"
     }
   ]
 }
