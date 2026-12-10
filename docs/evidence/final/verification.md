@@ -2,6 +2,10 @@
 
 10 December 2026. Refs #38/#37. Main/last deployed baseline c259afe45eb49311c1f7bb9e166c4443041b9b82. Final tested production and test source: **2efbda81d15a403e517f89b32f337b91e407c84b**. Later documentation and CI artifact-path updates do not relabel these runs as execution at a newer SHA.
 
+## Publication identity
+
+The authorized GitHub connector published the ordered history after command-line Git lacked credentials. Metadata changes the public commit IDs; every blob and entire tree was checked for exact equality. Local tested source2efbda8 is identical in whole-tree content to published source129ef97e47f6b149761274d67d50d6bf4dfcb98f. [publication-map.json](publication-map.json) maps all8 original commits to their public equivalents and retains raw original Git commit objects whose hashes were independently rechecked. Later documentation/CI artifact updates remain distinct from that test source.
+
 ## Executed local verification
 
 | Check | Actual result | Evidence |
@@ -52,7 +56,7 @@ Selected screenshots: [final approval/totals/filter](two-stage-approved.png), [r
 | F-06/F-07/F-08 implementation and local verification | Complete at tested source; no in-scope feature left Planned in this candidate |
 | Independent contract/code review | Pending real external peer review |
 | Sprint3 staging preparation | Existing stale staging branch was verified an ancestor and fast-forwarded to accepted main c259afe; Final feature not integrated |
-| Publish Final feature branch/PR | User explicitly authorized review, necessary fixes, publication to chaproi/club-expense-approval and PR creation into staging/sprint-3 on10December2026. The earlier automatic push rejection is historical; no alternate route was used. Publication/CI receipts will be recorded after execution. |
+| Publish Final feature branch/PR | User explicitly authorized review, necessary fixes, publication to chaproi/club-expense-approval and PR creation into staging/sprint-3 on10December2026. The earlier automatic push rejection is historical; no alternate route was used. Ordered public commits and verified identities are recorded in publication-map.json. PR/hosted-CI results are tracked separately. |
 | Hosted CI and Docker build | Not executed for this candidate. Local Docker executable/daemon unavailable; await branch/PR publication and hosted check. |
 | Final main release/cloud deployment/live migration/readback | Not executed; baseline production not replaced |
 | Independent Final UAT/retests | Pending; developer automated checks do not replace independent acceptance |
