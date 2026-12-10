@@ -83,6 +83,12 @@ a{color:var(--pine)}
 .status-tag{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:750;letter-spacing:.055em;white-space:nowrap;padding:5px 8px;border-radius:5px;background:#e9eee5;color:#486047}
 .status-tag:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
 .status-submitted{background:#edf0f5;color:#52637a}
+.status-pending_final_review{background:#fff1ce;color:#765013}
+.approval-stage{font-size:.8rem;line-height:1.6;overflow-wrap:anywhere}
+.event-stage{font-weight:400}
+#request-status-filter{max-width:100%}
+.summary-panel dt{overflow-wrap:anywhere}
+.summary-panel h4{margin:20px 0 12px}
 .status-returned{background:#f8ead6;color:#8b571b}
 .status-approved{background:#e5efdf;color:#3d632e}
 .status-rejected{background:#f7e6df;color:#91452f}

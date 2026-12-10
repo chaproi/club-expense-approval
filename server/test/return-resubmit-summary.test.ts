@@ -16,6 +16,7 @@ const actors = {
   owner: { email: `s2-owner-${marker}@example.test`, displayName: "S2 Owner", role: "REQUESTER" },
   other: { email: `s2-other-${marker}@example.test`, displayName: "S2 Other", role: "REQUESTER" },
   reviewer: { email: `s2-reviewer-${marker}@example.test`, displayName: "S2 Reviewer", role: "REVIEWER" },
+  final: { email: `s2-final-${marker}@example.test`, displayName: "S2 Final Reviewer", role: "REVIEWER" },
   outsider: { email: `s2-outsider-${marker}@example.test`, displayName: "S2 Outsider", role: "REVIEWER" },
 } as const;
 type Actor = keyof typeof actors;
@@ -25,7 +26,7 @@ let api: string;
 const valid = { title: "Returnable expense", category: "ACTIVITY" as const, amountBaht: 250 };
 
 async function start() {
-  const app = createApp({ database: db, appOrigin: origin, defaultReviewerEmail: actors.reviewer.email });
+  const app = createApp({ database: db, appOrigin: origin, defaultReviewerEmail: actors.reviewer.email, finalReviewerEmail: actors.final.email });
   server = await new Promise<Server>((resolve, reject) => {
     const listener = app.listen(0, "127.0.0.1", () => resolve(listener));
     listener.once("error", reject);
@@ -95,7 +96,7 @@ test("T-F04-03: wrong principals and origins cannot return or alter protected hi
   assert.equal((await req("reviewer", `/${item.id}/decision`, "POST", body, "https://untrusted.example")).status, 403);
   assert.deepEqual(await detail(item.id), before);
   const reviewer = await db.user.findUniqueOrThrow({ where: { email: actors.reviewer.email } });
-  const self = await db.expenseRequest.create({ data: { ...valid, requesterId: reviewer.id, assignedReviewerId: reviewer.id } });
+  const self = await db.expenseRequest.create({ data: { ...valid, requesterId: reviewer.id, assignedReviewerId: reviewer.id, status: "APPROVED" } });
   try {
     assert.equal((await req("reviewer", `/${self.id}/decision`, "POST", body)).status, 403);
     assert.deepEqual(await db.expenseRequest.findUniqueOrThrow({ where: { id: self.id } }), self);
@@ -106,7 +107,9 @@ test("T-F04-04: terminal, repeated and concurrent decisions produce only one tra
   for (const decision of ["APPROVED", "REJECTED", "RETURNED"]) {
     const item = await create();
     const first = await req("reviewer", `/${item.id}/decision`, "POST", { decision, ...(decision === "APPROVED" ? {} : { reason: "Decision" }), expectedRevision: 0 });
-    assert.equal(first.status, 200); const saved = await detail(item.id);
+    assert.equal(first.status, 200);
+    if (decision === "APPROVED") assert.equal((await req("final", `/${item.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 1 })).status, 200);
+    const saved = await detail(item.id);
     assert.equal((await req("reviewer", `/${item.id}/decision`, "POST", { decision: "RETURNED", reason: "Repeat", expectedRevision: saved.revision })).status, 409);
     assert.deepEqual(await detail(item.id), saved);
   }
@@ -161,7 +164,8 @@ test("T-F05-03: owner/role/state/Origin restrictions protect both edit and resub
   }
   for (const decision of [undefined, "APPROVED", "REJECTED"] as const) {
     const fresh = await create();
-    if (decision) assert.equal((await req("reviewer", `/${fresh.id}/decision`, "POST", { decision, ...(decision === "REJECTED" ? { reason: "Final" } : {}) })).status, 200);
+    if (decision) assert.equal((await req("reviewer", `/${fresh.id}/decision`, "POST", { decision, ...(decision === "REJECTED" ? { reason: "Final" } : {}), expectedRevision: 0 })).status, 200);
+    if (decision === "APPROVED") assert.equal((await req("final", `/${fresh.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 1 })).status, 200);
     const snapshot = await detail(fresh.id);
     assert.equal((await req("owner", `/${fresh.id}`, "PATCH", { ...valid, expectedRevision: snapshot.revision })).status, 409);
     assert.equal((await req("owner", `/${fresh.id}/resubmit`, "POST", { expectedRevision: snapshot.revision })).status, 409);
@@ -185,7 +189,9 @@ test("T-F05-05: stale edits and repeated concurrent resubmits never duplicate ev
     assert.equal((await req("reviewer", `/${item.id}/decision`, "POST", body)).status, 409); assert.deepEqual(await detail(item.id), before);
   }
   assert.equal((await req("reviewer", `/${item.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 3 })).status, 200);
-  assert.equal((await detail(item.id)).history.length, 5);
+  assert.equal((await detail(item.id)).status, "PENDING_FINAL_REVIEW");
+  assert.equal((await req("final", `/${item.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 4 })).status, 200);
+  assert.equal((await detail(item.id)).history.length, 6);
 });
 test("T-F05-05: edit-versus-resubmit race uses the same revision predicate", async () => {
   const item = await returned();
@@ -203,12 +209,13 @@ test("T-F06-01/02/03: real DB counts include only assigned current records and e
   const outsider = await db.user.findUniqueOrThrow({ where: { email: actors.outsider.email } });
   const owner = await db.user.findUniqueOrThrow({ where: { email: actors.owner.email } });
   await db.expenseRequest.deleteMany({ where: { requesterId: owner.id } });
-  await db.expenseRequest.createMany({ data: ["SUBMITTED", "SUBMITTED", "APPROVED", "REJECTED"].map(status => ({ ...valid, requesterId: owner.id, assignedReviewerId: reviewer.id, status: status as "SUBMITTED" | "APPROVED" | "REJECTED" })) });
+  const finalReviewer = await db.user.findUniqueOrThrow({ where: { email: actors.final.email } });
+  await db.expenseRequest.createMany({ data: ["SUBMITTED", "SUBMITTED", "APPROVED", "REJECTED"].map(status => ({ ...valid, requesterId: owner.id, assignedReviewerId: reviewer.id, finalReviewerId: status === "SUBMITTED" ? finalReviewer.id : null, status: status as "SUBMITTED" | "APPROVED" | "REJECTED" })) });
   await db.expenseRequest.createMany({ data: Array.from({ length: 3 }, () => ({ ...valid, requesterId: owner.id, assignedReviewerId: outsider.id, status: "APPROVED" as const })) });
   const response = await req("reviewer", "/summary"); assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { counts: { SUBMITTED: 2, RETURNED: 0, APPROVED: 1, REJECTED: 1 }, total: 4 });
+  assert.deepEqual(await response.json(), { counts: { SUBMITTED: 2, RETURNED: 0, PENDING_FINAL_REVIEW: 0, APPROVED: 1, REJECTED: 1 }, total: 4, approvedAmountByCategory: { EQUIPMENT: 0, ACTIVITY: 250, TRAVEL: 0 } });
   const other = await req("outsider", "/summary"); assert.equal(other.status, 200);
-  assert.deepEqual(await other.json(), { counts: { SUBMITTED: 0, RETURNED: 0, APPROVED: 3, REJECTED: 0 }, total: 3 });
+  assert.deepEqual(await other.json(), { counts: { SUBMITTED: 0, RETURNED: 0, PENDING_FINAL_REVIEW: 0, APPROVED: 3, REJECTED: 0 }, total: 3, approvedAmountByCategory: { EQUIPMENT: 0, ACTIVITY: 750, TRAVEL: 0 } });
   assert.equal((await req(undefined, "/summary")).status, 401); assert.equal((await req("owner", "/summary")).status, 403);
   assert.equal((await req("reviewer", "/summary?reviewerId=forged")).status, 400);
 });
@@ -229,5 +236,5 @@ test("T-F06-03: empty summary and readback after restart remain exact", async ()
   assert.deepEqual(await (await req("reviewer", "/summary")).json(), before);
   const outsider = await db.user.findUniqueOrThrow({ where: { email: actors.outsider.email } });
   await db.expenseRequest.deleteMany({ where: { assignedReviewerId: outsider.id } });
-  assert.deepEqual(await (await req("outsider", "/summary")).json(), { counts: { SUBMITTED: 0, RETURNED: 0, APPROVED: 0, REJECTED: 0 }, total: 0 });
+  assert.deepEqual(await (await req("outsider", "/summary")).json(), { counts: { SUBMITTED: 0, RETURNED: 0, PENDING_FINAL_REVIEW: 0, APPROVED: 0, REJECTED: 0 }, total: 0, approvedAmountByCategory: { EQUIPMENT: 0, ACTIVITY: 0, TRAVEL: 0 } });
 });

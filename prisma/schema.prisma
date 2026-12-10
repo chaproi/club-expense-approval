@@ -21,12 +21,14 @@ enum ExpenseCategory {
 enum ExpenseStatus {
   SUBMITTED
   RETURNED
+  PENDING_FINAL_REVIEW
   APPROVED
   REJECTED
 }
 
 enum RequestEventType {
   SUBMITTED
+  PENDING_FINAL_REVIEW
   RETURNED
   EDITED
   RESUBMITTED
@@ -43,6 +45,7 @@ model User {
   sessions          Session[]
   submittedRequests ExpenseRequest[] @relation("RequestOwner")
   assignedRequests  ExpenseRequest[] @relation("AssignedReviewer")
+  finalRequests     ExpenseRequest[] @relation("FinalReviewer")
   requestEvents     RequestEvent[]
 }
 
@@ -59,6 +62,8 @@ model ExpenseRequest {
   id                 String          @id @default(uuid())
   requesterId        String
   assignedReviewerId String
+  finalReviewerId    String?
+  currentStage       Int             @default(1)
   title              String
   category           ExpenseCategory
   amountBaht         Int
@@ -68,10 +73,12 @@ model ExpenseRequest {
   updatedAt          DateTime        @updatedAt
   requester          User            @relation("RequestOwner", fields: [requesterId], references: [id])
   assignedReviewer   User            @relation("AssignedReviewer", fields: [assignedReviewerId], references: [id])
+  finalReviewer      User?           @relation("FinalReviewer", fields: [finalReviewerId], references: [id])
   events             RequestEvent[]
 
   @@index([requesterId, createdAt, id])
   @@index([assignedReviewerId, createdAt, id])
+  @@index([finalReviewerId, createdAt, id])
 }
 
 model RequestEvent {
@@ -80,9 +87,12 @@ model RequestEvent {
   actorId   String
   type      RequestEventType
   reason    String?
+  stage     Int?
+  revision  Int?
   createdAt DateTime         @default(now())
   request   ExpenseRequest   @relation(fields: [requestId], references: [id], onDelete: Cascade)
   actor     User             @relation(fields: [actorId], references: [id])
 
   @@index([requestId, createdAt, id])
+  @@unique([requestId, revision])
 }

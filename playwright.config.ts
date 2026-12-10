@@ -11,7 +11,7 @@ export default defineConfig({
   testDir: "./client/test",
   workers: 1,
   reporter: "list",
-  use: { baseURL, browserName: "chromium" },
+  use: { baseURL, browserName: "chromium", launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } },
   webServer: {
     command: "npm run build && npm run db:migrate && npm start",
     url: baseURL,
@@ -22,6 +22,7 @@ export default defineConfig({
       APP_ORIGIN: baseURL,
       PORT: "4173",
       DEFAULT_REVIEWER_EMAIL: `reviewer-${runId}@example.test`,
+      FINAL_REVIEWER_EMAIL: `final-${runId}@example.test`,
     },
   },
 });

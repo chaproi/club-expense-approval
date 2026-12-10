@@ -99,9 +99,17 @@ jobs:
           docker build --tag "$IMAGE" .
           docker push "$IMAGE"
 
+      - name: Pause application access during the schema upgrade
+        run: |
+          PORT_ARGS=()
+          if [ -n "$APP_PORT" ]; then PORT_ARGS=(--port "$APP_PORT"); fi
+          gcloud run deploy "$SERVICE_NAME" --image "$IMAGE" --region "$REGION" --project "$PROJECT_ID" \
+            --update-env-vars "APP_ORIGIN=$APP_ORIGIN,DEFAULT_REVIEWER_EMAIL=reviewer1@example.test,FINAL_REVIEWER_EMAIL=reviewer2@example.test,MAINTENANCE_MODE=true" "${PORT_ARGS[@]}" --quiet
+
       - name: Run the required database migration
         run: |
           gcloud run jobs update "$MIGRATE_JOB_NAME" --image "$IMAGE" --region "$REGION" --project "$PROJECT_ID" \
+            --update-env-vars "FINAL_REVIEWER_EMAIL=reviewer2@example.test" \
             --command=sh --args="^@@^-c@@$MIGRATE_COMMAND" --quiet
           gcloud run jobs execute "$MIGRATE_JOB_NAME" --region "$REGION" --project "$PROJECT_ID" --wait
 
@@ -110,7 +118,7 @@ jobs:
           PORT_ARGS=()
           if [ -n "$APP_PORT" ]; then PORT_ARGS=(--port "$APP_PORT"); fi
           gcloud run deploy "$SERVICE_NAME" --image "$IMAGE" --region "$REGION" --project "$PROJECT_ID" \
-            --update-env-vars "APP_ORIGIN=$APP_ORIGIN,DEFAULT_REVIEWER_EMAIL=reviewer1@example.test" "${PORT_ARGS[@]}" --quiet
+            --update-env-vars "APP_ORIGIN=$APP_ORIGIN,DEFAULT_REVIEWER_EMAIL=reviewer1@example.test,FINAL_REVIEWER_EMAIL=reviewer2@example.test,MAINTENANCE_MODE=false" "${PORT_ARGS[@]}" --quiet
 
       - name: Summary
         run: |

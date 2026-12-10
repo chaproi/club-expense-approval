@@ -164,3 +164,25 @@ test("T-F07-07/NFR-02: complete workflow and summary survive new app/client; ter
   assert.equal((await decision("initial",{id:old.id,revision:0})).status,409);
   assert.deepEqual(await db.expenseRequest.findUniqueOrThrow({where:{id:old.id},include:{events:true}}),old);
 });
+
+test("T-F07-06/07: SQL rejects bypassed final approval, duplicate reviewers and old-client open inserts", async () => {
+  const item=await create(), before=await detail(item.id);
+  await assert.rejects(db.$executeRaw`UPDATE "ExpenseRequest" SET status='APPROVED' WHERE id=${item.id}`);
+  await assert.rejects(db.$executeRaw`UPDATE "ExpenseRequest" SET "finalReviewerId"="assignedReviewerId" WHERE id=${item.id}`);
+  await assert.rejects(db.$executeRaw`INSERT INTO "ExpenseRequest" (id,"requesterId","assignedReviewerId",title,category,"amountBaht","updatedAt") SELECT ${randomUUID()},"requesterId","assignedReviewerId",title,category,"amountBaht","updatedAt" FROM "ExpenseRequest" WHERE id=${item.id}`);
+  const initial=await db.user.findUniqueOrThrow({where:{email:actors.initial.email}});
+  await assert.rejects(db.requestEvent.create({data:{requestId:item.id,actorId:initial.id,type:"APPROVED",stage:2,revision:0}}));
+  assert.deepEqual(await detail(item.id),before);
+});
+
+test("T-F07-07: maintenance mode rejects reads/writes without changing request data",async()=>{
+  const item=await create(),before=await detail(item.id);
+  const options={database:db,appOrigin:origin,maintenanceMode:true};
+  const maintenance=await new Promise<Server>(resolve=>{const s=createApp(options).listen(0,"127.0.0.1",()=>resolve(s));});
+  try{const address=maintenance.address();assert.ok(address&&typeof address!=="string");
+    for(const [path,method]of [["/","GET"],["/api/auth/me","GET"],["/api/expense-requests","POST"]]){
+      const r=await fetch(`http://127.0.0.1:${address.port}`+path,{method});assert.equal(r.status,503);assert.equal(r.headers.get("retry-after"),"60");assert.equal((await r.json()).error.code,"MAINTENANCE");
+    }
+    assert.deepEqual(await detail(item.id),before);
+  }finally{await new Promise<void>((resolve,reject)=>maintenance.close(e=>e?reject(e):resolve()));}
+});
