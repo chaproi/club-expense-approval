@@ -1,0 +1,50 @@
+[
+  {
+    "name": "cross-spawn",
+    "version": "7.1.2",
+    "location": "node_modules/cross-spawn",
+    "isWorkspace": false,
+    "dependents": [
+      {
+        "type": "prod",
+        "name": "cross-spawn",
+        "spec": "^7.0.6",
+        "from": {
+          "name": "cross-env",
+          "version": "10.1.0",
+          "location": "node_modules/cross-env",
+          "isWorkspace": false,
+          "dependents": [
+            {
+              "type": "prod",
+              "name": "cross-env",
+              "spec": "^10.0.0",
+              "from": {
+                "name": "argon2",
+                "version": "0.44.0",
+                "location": "node_modules/argon2",
+                "isWorkspace": false,
+                "dependents": [
+                  {
+                    "type": "prod",
+                    "name": "argon2",
+                    "spec": "^0.44.0",
+                    "from": {
+                      "location": "repository-root"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dev": false,
+    "optional": false,
+    "devOptional": false,
+    "peer": false,
+    "bundled": false,
+    "overridden": false
+  }
+]

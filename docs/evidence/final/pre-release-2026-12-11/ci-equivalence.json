@@ -1,0 +1,118 @@
+{
+  "staging_sha": "75af27fabfe84cc3ed290662ee85e33ca6d2166e",
+  "staging_tree": "943b3b5a773472a5394a3c3f023e4e6cb1ad3f1e",
+  "pr53_head_sha": "cfafe84d13ee211478c0270f2175bd2692f93ec0",
+  "ci_test_merge_sha": "6d7bc28bf409b57c74300b049ce5dd0be880ae4e",
+  "ci_test_merge_tree": "943b3b5a773472a5394a3c3f023e4e6cb1ad3f1e",
+  "ci_test_merge_parents": [
+    "c259afe45eb49311c1f7bb9e166c4443041b9b82",
+    "cfafe84d13ee211478c0270f2175bd2692f93ec0"
+  ],
+  "whole_tree_equal": true,
+  "baseline_retest_decision": "Reuse PR53 hosted verification only if whole_tree_equal is true; dependency edits require their own verification.",
+  "run": {
+    "id": 48569985649,
+    "url": "https://github.com/chaproi/club-expense-approval/actions/runs/48569985649",
+    "head_sha": "cfafe84d13ee211478c0270f2175bd2692f93ec0",
+    "event": "pull_request",
+    "conclusion": "success",
+    "attempt": 1
+  },
+  "job": {
+    "id": 149235052305,
+    "url": "https://github.com/chaproi/club-expense-approval/actions/runs/48569985649/job/149235052305",
+    "conclusion": "success",
+    "started_at": "2026-12-10T14:37:12Z",
+    "completed_at": "2026-12-10T14:40:23Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Initialize containers",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check out repository",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Set up Node.js 24",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Provision and verify job-owned test database",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install dependencies and generate Prisma Client",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Apply database migrations",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run unit and API tests",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build application",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install Chromium and browser dependencies",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run Playwright tests",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Retain selected browser evidence",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build Docker image",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Set up Node.js 24",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Check out repository",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Stop containers",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "full_job_log_sha256": "85d1165f6388f00fc48fff6bb474c077411424678f367f7f80a638cabed5d94a",
+  "checkout_sha_verified_in_job_log": true,
+  "selected_log": "pr53-ci-selected.log"
+}

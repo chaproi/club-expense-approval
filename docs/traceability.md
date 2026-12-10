@@ -1,6 +1,6 @@
 # Final requirement-to-verification matrix - 10 December 2026
 
-Candidate implementation 2efbda8. This section supersedes the current-status labels in historical checkpoint tables below. Actual execution counts and exact tested source are in [Final verification](evidence/final/verification.md). Peer/UAT/main/cloud acceptance are pending; implemented local verification never means deployed acceptance.
+Candidate implementation 2efbda8. This section supersedes the current-status labels in historical checkpoint tables below. Actual execution counts and exact tested source are in [Final verification](evidence/final/verification.md). PR #53 independent staging review and hosted CI are complete and staging is integrated at75af27f (tree equal to CI6d7bc28). Dependency follow-up, live preflight and UAT/main/cloud acceptance remain pending; automated verification never means deployed acceptance. See the current readiness section of the ledger.
 
 | Requirement | Feature / sprint | AC or target | Actual verification path and test IDs | Candidate status |
 |---|---|---|---|---|

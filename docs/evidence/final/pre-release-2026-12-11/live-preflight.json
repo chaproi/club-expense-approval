@@ -1,0 +1,14 @@
+{
+  "date_bangkok": "2026-12-11",
+  "status": "NOT VERIFIED",
+  "reviewer1_role": null,
+  "reviewer2_role": null,
+  "legacy_open_request_count": null,
+  "invalid_assignment_count": null,
+  "live_connection_attempted": false,
+  "live_queries_executed": false,
+  "database_mutations_executed": false,
+  "reason": "No verified live connection was available. Existing user checkout has a loopback PostgreSQL URL; it was not treated as live. No process database URL was configured; psql/gcloud were not on PATH. No credentials were printed or copied.",
+  "prepared_sql": "../../../sprints/final-preflight-read-only.sql",
+  "sql_execution_status": "Prepared and statically inspected against baseline and staging columns; not executed or PostgreSQL syntax-validated."
+}

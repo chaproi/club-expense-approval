@@ -2,6 +2,10 @@
 
 10 December 2026. Refs #38/#37. Main/last deployed baseline c259afe45eb49311c1f7bb9e166c4443041b9b82. Final tested production and test source: **2efbda81d15a403e517f89b32f337b91e407c84b**. Later documentation and CI artifact-path updates do not relabel these runs as execution at a newer SHA.
 
+## Current pre-release status — 11 December 2026
+
+PR #53 is independently approved and merged into staging. [Readiness evidence](pre-release-2026-12-11/README.md) records actual review, merge/CI SHA and identical trees, dependency audits/remediation, and NOT VERIFIED live preflight. The original local execution identities and failures below remain historical evidence; they are not relabelled as newer executions. No main release/deploy or independent Final UAT is claimed.
+
 ## Publication identity
 
 The authorized GitHub connector published the ordered history after command-line Git lacked credentials. Metadata changes the public commit IDs; every blob and entire tree was checked for exact equality. Local tested source2efbda8 is identical in whole-tree content to published source129ef97e47f6b149761274d67d50d6bf4dfcb98f. [publication-map.json](publication-map.json) maps all8 original commits to their public equivalents and retains raw original Git commit objects whose hashes were independently rechecked. Later documentation/CI artifact updates remain distinct from that test source.
@@ -54,12 +58,14 @@ Selected screenshots: [final approval/totals/filter](two-stage-approved.png), [r
 | Item | Status |
 |---|---|
 | F-06/F-07/F-08 implementation and local verification | Complete at tested source; no in-scope feature left Planned in this candidate |
-| Independent contract/code review | Pending real external peer review |
-| Sprint3 staging preparation | Existing stale staging branch was verified an ancestor and fast-forwarded to accepted main c259afe; Final feature not integrated |
-| Publish Final feature branch/PR | User explicitly authorized review, necessary fixes, publication to chaproi/club-expense-approval and PR creation into staging/sprint-3 on10December2026. The earlier automatic push rejection is historical; no alternate route was used. Ordered public commits and verified identities are recorded in publication-map.json. PR/hosted-CI results are tracked separately. |
-| Hosted CI and Docker build | Not executed for this candidate. Local Docker executable/daemon unavailable; await branch/PR publication and hosted check. |
+| Independent contract/code review | PR #53 APPROVED by thananun-7203 at cfafe84: [real review](https://github.com/chaproi/club-expense-approval/pull/53#pullrequestreview-6284883814). Approval for staging only; dependency follow-up needs separate review. |
+| Sprint3 staging integration | PR #53 merged 10December17:37:09UTC (11December Bangkok), staging75af27f. Whole tree943b3b5 equals actual hosted test merge6d7bc28. |
+| Publish Final feature branch/PR | User explicitly authorized review, necessary fixes, publication to chaproi/club-expense-approval and PR creation into staging/sprint-3 on10December2026. The earlier automatic push rejection is historical; no alternate route was used. Ordered public commits and verified identities are recorded in publication-map.json. [PR #53](https://github.com/chaproi/club-expense-approval/pull/53) merged into staging; original publication map preserved. |
+| Hosted CI and Docker build | PR #53 [run48569985649](https://github.com/chaproi/club-expense-approval/actions/runs/48569985649) SUCCESS at actual merge6d7bc28:197/197,26/26,build,Docker. Tree equal to integrated staging; no unnecessary baseline rerun. Dependency follow-up CI is separate. |
+| Dependency readiness | Confirmed cross-spawn7.0.6 advisories; bounded lockfile update7.1.2, both local audits zero, build43 pure tests and3 Windows cases pass. Follow-up review/CI/staging integration still required; see readiness evidence. |
+| Live reviewer/legacy assignment preflight | NOT VERIFIED; no verified live connection, no queries/migrations/upgrade run. Read-only SQL prepared, not executed. |
 | Final main release/cloud deployment/live migration/readback | Not executed; baseline production not replaced |
 | Independent Final UAT/retests | Pending; developer automated checks do not replace independent acceptance |
 | PDF/video | Follow final accepted release; earlier sprint/lab evidence remains distinct |
 
-The [rollout](../../sprints/final-rollout.md) explains maintenance, fail-closed backfill and forward recovery. The latest completed local source is ready for publication/review; this ledger does not claim release readiness before missing review/hosted/live/UAT evidence exists. Existing Low Unicode counting/cross-tab UI limitations remain in historical SRS; no missing required Final feature is renamed technical debt. AI assistance: implementation, test design/execution and documentation by Codex; no independent reviewer identity/approval or UAT result is invented.
+The [rollout](../../sprints/final-rollout.md) explains maintenance, fail-closed backfill and forward recovery. PR #53 review and hosted CI are complete for integrated staging. This ledger does not claim main release readiness before dependency follow-up, live preflight and independent UAT gates are satisfied. See the [pending Final UAT plan](../../sprints/final-uat.md). Existing Low Unicode counting/cross-tab UI limitations remain in historical SRS; no missing required Final feature is renamed technical debt. AI assistance: implementation, test design/execution and documentation by Codex; no independent reviewer identity/approval or UAT result is invented.

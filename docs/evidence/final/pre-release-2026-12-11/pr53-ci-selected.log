@@ -1,0 +1,9 @@
+2026-12-10T14:37:26.8303453Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6d7bc28bf409b57c74300b049ce5dd0be880ae4e:refs/remotes/pull/53/merge
+2026-12-10T14:37:27.4367949Z  * [new ref]         6d7bc28bf409b57c74300b049ce5dd0be880ae4e -> pull/53/merge
+2026-12-10T14:37:27.4898729Z 6d7bc28bf409b57c74300b049ce5dd0be880ae4e
+2026-12-10T14:37:49.1808790Z ℹ tests 197
+2026-12-10T14:37:49.1810220Z ℹ pass 197
+2026-12-10T14:37:49.1810875Z ℹ fail 0
+2026-12-10T14:37:49.1812020Z ℹ skipped 0
+2026-12-10T14:39:38.9317660Z   26 passed (1.3m)
+2026-12-10T14:39:40.2051353Z ##[group]Run docker build -t club-expense-approval:ci .

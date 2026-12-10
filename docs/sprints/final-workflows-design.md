@@ -2,6 +2,8 @@
 
 10 December 2026. Baseline main c259afe. This is the versioned design before implementation; independent review and acceptance are pending. It elaborates the existing v1.1 contracts, without removing requirements.
 
+Current status,11December2026: PR #53 independently approved and integrated into staging; hosted CI passed on an identical tree. The pre-implementation sentence above is historical. Dependency follow-up, live preflight and independent Final UAT/main/cloud acceptance remain pending; see [readiness](../evidence/final/pre-release-2026-12-11/README.md).
+
 - Every new request requires DEFAULT_REVIEWER_EMAIL and FINAL_REVIEWER_EMAIL, distinct live REVIEWER accounts, neither the requester. Missing configuration fails 503, with no single-stage fallback.
 - Persist initial assignment in assignedReviewerId, add nullable finalReviewerId and currentStage (1 or 2). Reviewer read/summary scope is either assignment; only the current stage can decide. Safe detail projects server-derived canDecide and reviewer display names, never password/session/owner identifiers.
 - SUBMITTED/stage1 approve -> PENDING_FINAL_REVIEW/stage2; final approve -> APPROVED. First approval event is PENDING_FINAL_REVIEW, final event APPROVED. Each new event records stage and resulting revision. Return/reject at either stage requires reason. Owner resubmission resets stage1. All writes compare revision/state/stage/assignment in the transaction and append exactly one event.
