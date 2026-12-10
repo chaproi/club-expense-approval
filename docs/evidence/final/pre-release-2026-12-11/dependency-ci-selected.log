@@ -1,0 +1,11 @@
+2026-12-10T19:40:08.1828038Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +26473016ae94861520ca368ae5cb332f4d6c0ffc:refs/remotes/pull/54/merge
+2026-12-10T19:40:08.9332509Z  * [new ref]         26473016ae94861520ca368ae5cb332f4d6c0ffc -> pull/54/merge
+2026-12-10T19:40:08.9892040Z 26473016ae94861520ca368ae5cb332f4d6c0ffc
+2026-12-10T19:40:18.9806051Z found 0 vulnerabilities
+2026-12-10T19:40:29.8245573Z ℹ tests 197
+2026-12-10T19:40:29.8246485Z ℹ pass 197
+2026-12-10T19:40:29.8246827Z ℹ fail 0
+2026-12-10T19:40:29.8247519Z ℹ skipped 0
+2026-12-10T19:42:17.3045381Z   26 passed (1.3m)
+2026-12-10T19:42:18.9813827Z ##[group]Run docker build -t club-expense-approval:ci .
+2026-12-10T19:42:33.5663870Z #11 8.368 found 0 vulnerabilities

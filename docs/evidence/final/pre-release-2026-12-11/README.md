@@ -23,7 +23,7 @@ No tracked `AGENTS.md` exists on staging or main. The existing user checkout was
 
 **Whole trees match.** PR head metadata alone was not used as the tested identity. Actual checkout log plus Git commit API establishes the test merge tree. [Run 48569985649](https://github.com/chaproi/club-expense-approval/actions/runs/48569985649) / [verify job](https://github.com/chaproi/club-expense-approval/actions/runs/48569985649/job/149235052305) succeeded: 197/197 unit/API/SQL tests, 26/26 Chromium tests, build and Docker build. See [ci-equivalence.json](ci-equivalence.json) and [selected original log lines](pr53-ci-selected.log). The full fetched log SHA-256 is retained in the JSON; only selected public lines are committed, not a fabricated full transcript.
 
-No baseline full suite was rerun locally for identical staging content. The dependency change is different content and requires its own PR CI. Its successful future run must be recorded separately rather than attributed to PR #53.
+No baseline full suite was rerun locally for identical staging content. The dependency change is different content and requires its own PR CI. Its successful run is recorded below separately from PR #53.
 
 ## cross-spawn investigation and bounded correction
 
@@ -64,6 +64,12 @@ Before/after audit reports and explain JSON are retained here (explain's root lo
 
 These focused checks complement the dependency PR's hosted Linux install/full PostgreSQL/browser/Docker CI; they do not replace it. CI owns a random disposable PostgreSQL target and its migrations are separate from any live database. Do not run this Windows-only smoke on Linux or label this smoke an exhaustive security test.
 
+## Dependency PR hosted verification
+
+[Draft PR #54](https://github.com/chaproi/club-expense-approval/pull/54) targets staging/sprint-3 and remains unmerged with auto-merge disabled. [CI48630779837](https://github.com/chaproi/club-expense-approval/actions/runs/48630779837) succeeded: 197/197 unit/API/SQL tests, 26/26 Chromium tests, build and Docker build; install reported zero vulnerabilities. Actual implementation head `baa392761982b99b01553581c79a90c289191eef` and job checkout `26473016ae94861520ca368ae5cb332f4d6c0ffc` have tree `ac2f49ad156e31cd8bd53d7a6c7d6df7aab3e7e1`. Checkout verified in actual log. See [receipt](dependency-ci.json) and [selected log](dependency-ci-selected.log).
+
+This evidence-only follow-up does not relabel that execution as a later SHA. Latest PR-head checks remain visible on PR #54. Independent review and staging integration are still pending; integrated staging remains75af27f and still locks7.0.6.
+
 ## Live preflight — NOT VERIFIED
 
 No verified live connection was available. Existing user checkout's configured PostgreSQL URL is loopback; it was not assumed to be production. No process DATABASE_URL/TEST_DATABASE_URL was configured; psql/gcloud were not on PATH. No credential values were copied or printed, and no database connection/query/migration/upgrade was attempted.
@@ -74,7 +80,7 @@ A future live receipt must also identify the approved environment without creden
 
 ## Remaining gates and prepared UAT
 
-- Dependency follow-up: independent review, hosted CI, then authorized merge into staging; integrated staging still contains7.0.6 until that merge.
+- Dependency follow-up: hosted CI passed atbaa3927; independent review and authorized merge into staging remain pending. Integrated staging still contains7.0.6 until that merge.
 - Live read-only reviewer/legacy assignment preflight: **NOT VERIFIED**, required before any main Release PR.
 - Independent Final acceptance: [UAT plan](../../../sprints/final-uat.md), every case **NOT RUN**. Preserve Lab6 Medium defect retests and Low observations.
 - Main Release PR, merge, deployment, live migration, restart/readback, serving digest/traffic and acceptance/report packaging: **not performed** here.

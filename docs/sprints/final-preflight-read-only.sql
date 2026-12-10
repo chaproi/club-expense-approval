@@ -2,7 +2,7 @@
 -- Run only through an already-authorized read-only PostgreSQL connection.
 -- psql -X -v ON_ERROR_STOP=1 -f docs/sprints/final-preflight-read-only.sql
 -- Use the approved connection mechanism; do not paste URLs/passwords into evidence.
--- No migrations, upgrade-reviewers, seed, reset, table locks or writes.
+-- No migrations, upgrade-reviewers, seed, reset, explicit table-lock statements or writes.
 \set ON_ERROR_STOP on
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 SET LOCAL statement_timeout = '15s';

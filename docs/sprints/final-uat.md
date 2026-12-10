@@ -4,7 +4,7 @@ Prepared 11 December 2026. All cases below are **NOT RUN** for the Final accepta
 
 ## Version and execution fields
 
-- Integrated staging: `75af27fabfe84cc3ed290662ee85e33ca6d2166e` (PR #53); dependency follow-up must be reviewed/integrated before selecting the release candidate.
+- Integrated staging: `75af27fabfe84cc3ed290662ee85e33ca6d2166e` (PR #53); dependency [PR #54](https://github.com/chaproi/club-expense-approval/pull/54) has passing CI atbaa3927 but must be independently reviewed/integrated before selecting the release candidate.
 - Final accepted release SHA / image digest / serving revision / environment: **TBD, not deployed by this readiness work**.
 - Independent tester / execution date with timezone / acceptance decision: **TBD**.
 - For each case retain exact version, expected/actual result, synthetic record IDs, evidence and defect/retest links. Do not include passwords, sessions or database URLs.

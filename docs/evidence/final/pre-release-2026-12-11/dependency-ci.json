@@ -1,0 +1,92 @@
+{
+  "pr": 54,
+  "url": "https://github.com/chaproi/club-expense-approval/pull/54",
+  "head_sha": "baa392761982b99b01553581c79a90c289191eef",
+  "head_tree": "ac2f49ad156e31cd8bd53d7a6c7d6df7aab3e7e1",
+  "actual_ci_checkout_sha": "26473016ae94861520ca368ae5cb332f4d6c0ffc",
+  "actual_ci_checkout_tree": "ac2f49ad156e31cd8bd53d7a6c7d6df7aab3e7e1",
+  "head_tree_matches_tested_merge": true,
+  "run_id": 48630779837,
+  "run_url": "https://github.com/chaproi/club-expense-approval/actions/runs/48630779837",
+  "conclusion": "success",
+  "job_url": "https://github.com/chaproi/club-expense-approval/actions/runs/48630779837/job/149453827108",
+  "job_started_at": "2026-12-10T19:39:53Z",
+  "job_completed_at": "2026-12-10T19:43:05Z",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Initialize containers",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check out repository",
+      "conclusion": "success"
+    },
+    {
+      "name": "Set up Node.js 24",
+      "conclusion": "success"
+    },
+    {
+      "name": "Provision and verify job-owned test database",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install dependencies and generate Prisma Client",
+      "conclusion": "success"
+    },
+    {
+      "name": "Apply database migrations",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run unit and API tests",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build application",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install Chromium and browser dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run Playwright tests",
+      "conclusion": "success"
+    },
+    {
+      "name": "Retain selected browser evidence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build Docker image",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Set up Node.js 24",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Check out repository",
+      "conclusion": "success"
+    },
+    {
+      "name": "Stop containers",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "full_job_log_sha256": "9f73e19eadc24b86e40d1e2a4b8d2f6d933bbff9d07756a9bcd99452c2c62d0c",
+  "main_sha": "c259afe45eb49311c1f7bb9e166c4443041b9b82",
+  "staging_sha": "75af27fabfe84cc3ed290662ee85e33ca6d2166e",
+  "pr_draft": true,
+  "pr_merged": false,
+  "auto_merge": null,
+  "receipt_scope": "Successful dependency implementation commit baa3927; a later evidence-only commit is not relabelled as this execution."
+}
