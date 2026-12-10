@@ -1,6 +1,6 @@
 # Pre-release readiness — 11 December 2026 (Asia/Bangkok)
 
-This is a readiness inspection, not a main release, deployment, live database receipt or independent UAT acceptance. Branch `codex/deps-cross-spawn-pre-release` starts from integrated staging below. The only dependency/application change is three lockfile fields for cross-spawn; no application, schema, migration, seed or deployment workflow changes.
+This readiness record now includes the limited live database receipt at 11 December 2026 04:48 Bangkok below. It is not a main release, deployment or independent UAT acceptance. Branch `codex/deps-cross-spawn-pre-release` starts from integrated staging below. The only dependency/application change is three lockfile fields for cross-spawn; no application, schema, migration, seed or deployment workflow changes.
 
 ## Repository and instruction check
 
@@ -66,11 +66,21 @@ These focused checks complement the dependency PR's hosted Linux install/full Po
 
 ## Dependency PR hosted verification
 
-[Draft PR #54](https://github.com/chaproi/club-expense-approval/pull/54) targets staging/sprint-3 and remains unmerged with auto-merge disabled. [CI48630779837](https://github.com/chaproi/club-expense-approval/actions/runs/48630779837) succeeded: 197/197 unit/API/SQL tests, 26/26 Chromium tests, build and Docker build; install reported zero vulnerabilities. Actual implementation head `baa392761982b99b01553581c79a90c289191eef` and job checkout `26473016ae94861520ca368ae5cb332f4d6c0ffc` have tree `ac2f49ad156e31cd8bd53d7a6c7d6df7aab3e7e1`. Checkout verified in actual log. See [receipt](dependency-ci.json) and [selected log](dependency-ci-selected.log).
+[PR #54 (Ready for review)](https://github.com/chaproi/club-expense-approval/pull/54) targets staging/sprint-3 and remains unmerged with auto-merge disabled. [CI48630779837](https://github.com/chaproi/club-expense-approval/actions/runs/48630779837) succeeded: 197/197 unit/API/SQL tests, 26/26 Chromium tests, build and Docker build; install reported zero vulnerabilities. Actual implementation head `baa392761982b99b01553581c79a90c289191eef` and job checkout `26473016ae94861520ca368ae5cb332f4d6c0ffc` have tree `ac2f49ad156e31cd8bd53d7a6c7d6df7aab3e7e1`. Checkout verified in actual log. See [receipt](dependency-ci.json) and [selected log](dependency-ci-selected.log).
+
+Prior documentation head `ea47ab5678c4cc1c98b315f36ac049a8460641b6` separately passed [CI48631750059](https://github.com/chaproi/club-expense-approval/actions/runs/48631750059),197/197 unit/API/SQL,26/26 Chromium,build,Docker. This live-receipt publication is another documentation-only head; its automatic CI is tracked in PR #54 at the exact new SHA, not inferred from either older run.
 
 This evidence-only follow-up does not relabel that execution as a later SHA. Latest PR-head checks remain visible on PR #54. Independent review and staging integration are still pending; integrated staging remains75af27f and still locks7.0.6.
 
-## Live preflight — NOT VERIFIED
+## Live preflight — PASS at 11 December 2026 04:48 Bangkok
+
+[Published receipt](live-preflight/README.md) for execution `s981b09c9-migrate-pmpkw`: correct database/socket, both distinct REVIEWER accounts,13 legacy SUBMITTED/RETURNED requests,0 invalid assignments, all schema/queries succeeded. REPEATABLE READ / READ ONLY=on, acknowledged rollback with event and no COMMIT. One execution/attempt,0 retries, before/after config fingerprints identical. Task-details API403 remains disclosed; attempts use execution counters and the exact marker. All18 original manifest entries were verified; [provenance](live-preflight/provenance.json) distinguishes byte-identical local receipts from sanitized derivatives and raw provider exports.
+
+This PASS applies only to the snapshot. No Final migration/backfill/deployment was performed. Optional final-column counts do not establish upgrade completion. Final UAT remains NOT RUN; independent review of PR #54 remains pending. No cloud job was rerun to publish these documents.
+
+## Historical live preflight — NOT VERIFIED (before access and execution)
+
+The following records the initial readiness inspection; it is retained rather than rewritten as a successful check. [Original NOT VERIFIED JSON](live-preflight.json) is unchanged.
 
 No verified live connection was available. Existing user checkout's configured PostgreSQL URL is loopback; it was not assumed to be production. No process DATABASE_URL/TEST_DATABASE_URL was configured; psql/gcloud were not on PATH. No credential values were copied or printed, and no database connection/query/migration/upgrade was attempted.
 
@@ -81,8 +91,8 @@ A future live receipt must also identify the approved environment without creden
 ## Remaining gates and prepared UAT
 
 - Dependency follow-up: hosted CI passed atbaa3927; independent review and authorized merge into staging remain pending. Integrated staging still contains7.0.6 until that merge.
-- Live read-only reviewer/legacy assignment preflight: **NOT VERIFIED**, required before any main Release PR.
+- Live read-only reviewer/legacy assignment preflight: **PASS only at11December2026 04:48 Bangkok**, see the receipt above; reassess if data/config changes. Initial NOT VERIFIED history preserved.
 - Independent Final acceptance: [UAT plan](../../../sprints/final-uat.md), every case **NOT RUN**. Preserve Lab6 Medium defect retests and Low observations.
 - Main Release PR, merge, deployment, live migration, restart/readback, serving digest/traffic and acceptance/report packaging: **not performed** here.
 
-**Not ready to open a main Release PR yet.** No main PR, auto-merge, deployment, database reset/seed or live migration was requested or executed. Reassess after dependency integration, verified preflight and recorded acceptance gates.
+**Not ready to open a main Release PR yet.** No main PR, auto-merge, deployment, database reset/seed or live migration was requested or executed. Reassess after independent review/dependency integration and recorded acceptance gates; the limited live preflight receipt is now available.

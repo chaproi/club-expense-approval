@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "scope": "live reviewer accounts and legacy SUBMITTED/RETURNED assignments only; not release acceptance",
+  "execution_id": "s981b09c9-migrate-pmpkw",
+  "started_at_utc": "2026-12-10T21:47:55.977992Z",
+  "completed_at_utc": "2026-12-10T21:48:04.431551Z",
+  "started_at_bangkok": "2026-12-11T04:47:55.977992+07:00",
+  "payload_sha256": "67997120282976c72e6b048225f58470d7c4bd5be67060e31c4126f71164fe18",
+  "image_digest": "sha256:39b2f58b6f6f715446632240edd407a4b54e87865dc2eb961f7840e3a2572544",
+  "image_index_digest": "sha256:4f5d6c40bafbbf959c27aea5541aef76a6d2a17400c733e209338aaafe9455c2",
+  "job_spec_sha256_before": "52f62e92b4382bdb9c0b642bf9aba46ec06495317c670bbc953abab7f50b1ff4",
+  "job_spec_sha256_after": "52f62e92b4382bdb9c0b642bf9aba46ec06495317c670bbc953abab7f50b1ff4",
+  "job_config_sha256_before": "f7ed37444444714fb3bc4e6e5cdabc40da34b5d25cceeebb5914f049fae71c6a",
+  "job_config_sha256_after": "f7ed37444444714fb3bc4e6e5cdabc40da34b5d25cceeebb5914f049fae71c6a",
+  "job_generation_before": 10,
+  "job_generation_after": 10,
+  "execution_count_delta": 1,
+  "actual_attempts": 1,
+  "retries": 0,
+  "attempt_evidence": "Execution taskCount/succeededCount/retriedCount plus exact marker CLOUD_RUN_TASK_ATTEMPT=0; task API unavailable",
+  "task_api_limitation": "Task details list denied HTTP403; no permission changes attempted",
+  "read_only": true,
+  "repeatable_read": true,
+  "rollback_verified": true,
+  "commit_observed": false,
+  "schema_and_queries_succeeded": true,
+  "reviewers": [
+    {
+      "email": "reviewer1@example.test",
+      "account_exists": true,
+      "observed_role": "REVIEWER",
+      "reviewer_role_ok": true
+    },
+    {
+      "email": "reviewer2@example.test",
+      "account_exists": true,
+      "observed_role": "REVIEWER",
+      "reviewer_role_ok": true
+    }
+  ],
+  "configured_reviewers_distinct_and_valid": true,
+  "counts": {
+    "legacy_open_rows": "13",
+    "invalid_legacy_open_rows": "0",
+    "open_rows_awaiting_final_assignment": "0"
+  },
+  "violations": [],
+  "job_configuration_changed": false,
+  "no_job_update_or_deploy": true,
+  "no_ddl_dml_seed_reset_upgrade": true,
+  "secret_values_saved_or_printed": false,
+  "pr54": {
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "head_sha": "ea47ab5678c4cc1c98b315f36ac049a8460641b6",
+    "base_sha": "75af27fabfe84cc3ed290662ee85e33ca6d2166e",
+    "reviews": [],
+    "source": "GitHub connector live metadata/reviews fetched after preflight"
+  },
+  "remaining_gates": [
+    "Independent review of PR54 and authorized integration into staging",
+    "Retain/review this live preflight receipt in release evidence without relabelling older snapshots",
+    "Independent Final UAT remains NOT RUN",
+    "Separate authorization and reviewed Release PR before any main merge/deployment"
+  ]
+}

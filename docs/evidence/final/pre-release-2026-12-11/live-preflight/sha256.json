@@ -1,0 +1,19 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "cli-execution-receipt.sanitized.json": "6775350252cb1b4dcbbc314697bcc27dc7a3f41d46294c8f6d85c39a1b28bfd3",
+    "execution-create-attempt.sanitized.json": "7504e0041234a7a19148c5a650287b6fa3ef3a5bbb210283aa65463315d2825d",
+    "execution-evidence.json": "55510ea2c7c353598754b2ba2d7e5af05ed6e9e32f90f476a472308fc31ae50f",
+    "image-index.json": "a9a9b07672b955cdd6c49301c22fe881e5c062d6f09f39ea6e9bc53a471b1128",
+    "job-after.sanitized.json": "6ad92fe3eccdcc6e90fc235a54263db04ad0de33c4451695ca0e75cbca6abea5",
+    "job-before.sanitized.json": "1d0e8d4d8ad3a911ec59eb03db8da7be5af69830717658307914683e39f2e93c",
+    "payload-verification.sanitized.json": "1c302b468cd44d5784123f87ad3edb96b099700e175dbcb2a7959e7cac267afe",
+    "preflight-markers.json": "0ca889125950e5f3ec7bba54b1e3c2782499c75b0b899a29dc235082365d052e",
+    "provenance.json": "62300d8837aa22d03788357e6c16f78339d73dd9eac198e716c1707a677d0c5b",
+    "queries.json": "9897d7d44f6064e19c3faccd558f10c74ec2a12dd38b149ef73edefbda0928df",
+    "README.md": "c45be37f32d2d76fc8e087b52069d81bdb91660439a61e58303e975cc8b0a5b1",
+    "runner.cjs": "67997120282976c72e6b048225f58470d7c4bd5be67060e31c4126f71164fe18",
+    "source-manifest.sha256.json": "5fb794c367f9fc63f3ac5a06944096d1be1c98d66b8f4456fc3f09a41d547bda",
+    "verdict.json": "0a14392cc792035d0ebff29b0fc2fa311c7dd3b629c3cdf81959a9a22df8944c"
+  }
+}

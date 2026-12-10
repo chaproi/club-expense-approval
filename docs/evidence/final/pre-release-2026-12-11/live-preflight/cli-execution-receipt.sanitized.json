@@ -1,0 +1,20 @@
+{
+  "started_at_utc": "2026-12-10T21:47:49.220009+00:00",
+  "automatic_retry": false,
+  "requested_execution_count": 1,
+  "before_job_spec_sha256": "52f62e92b4382bdb9c0b642bf9aba46ec06495317c670bbc953abab7f50b1ff4",
+  "cli_exit_code": 0,
+  "finished_at_utc": "2026-12-10T21:48:05.340635+00:00",
+  "execution_name": "s981b09c9-migrate-pmpkw",
+  "selected_execution_result": {
+    "metadata": {
+      "name": "s981b09c9-migrate-pmpkw"
+    },
+    "status": {
+      "completionTime": "2026-12-10T21:48:04.431551Z",
+      "startTime": "2026-12-10T21:47:55.977992Z",
+      "succeededCount": 1
+    }
+  },
+  "local_transport": "Bundled SDK Python argument array; local installation paths omitted."
+}

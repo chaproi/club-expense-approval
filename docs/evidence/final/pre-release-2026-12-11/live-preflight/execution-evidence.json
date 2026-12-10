@@ -1,0 +1,48 @@
+{
+  "execution_id": "s981b09c9-migrate-pmpkw",
+  "execution_name": "projects/cpe-se-course-2026/locations/asia-southeast1/jobs/s981b09c9-migrate/executions/s981b09c9-migrate-pmpkw",
+  "created_at": "2026-12-10T21:47:52.634468Z",
+  "started_at": "2026-12-10T21:47:55.977992Z",
+  "completed_at": "2026-12-10T21:48:04.431551Z",
+  "task_count": 1,
+  "succeeded_count": 1,
+  "failed_count": 0,
+  "retried_count": 0,
+  "conditions": [
+    {
+      "type": "Started",
+      "state": "CONDITION_SUCCEEDED",
+      "reason": null
+    },
+    {
+      "type": "Completed",
+      "state": "CONDITION_SUCCEEDED",
+      "reason": null
+    },
+    {
+      "type": "ContainerReady",
+      "state": "CONDITION_SUCCEEDED",
+      "reason": null
+    },
+    {
+      "type": "ResourcesAvailable",
+      "state": "CONDITION_SUCCEEDED",
+      "reason": null
+    }
+  ],
+  "execution_containers": [
+    {
+      "image": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s981b09c9/s981b09c9@sha256:39b2f58b6f6f715446632240edd407a4b54e87865dc2eb961f7840e3a2572544",
+      "command": [
+        "sh"
+      ],
+      "args_sha256": "bd686af1077607b3096a6d2b65ff9f9ac6909603d5c46b0a7949866f1ac45780"
+    }
+  ],
+  "tasks": [],
+  "markers_found": 1,
+  "task_details_limitation": "Task details list denied HTTP403; no permission changes attempted",
+  "actual_task_attempts": 1,
+  "attempt_evidence_source": "Execution taskCount/succeededCount/retriedCount plus exact marker CLOUD_RUN_TASK_ATTEMPT=0; task API unavailable",
+  "query_verdict": "PASS"
+}
