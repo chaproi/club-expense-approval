@@ -1,0 +1,11 @@
+Complete two-stage approval, status filters and approved-category totals
+
+Refs #38, #37. Target: staging/sprint-3 (refreshed to accepted main c259afe).
+
+New expense requests require distinct initial/final Reviewers. Initial approval moves to PENDING_FINAL_REVIEW; only final approval completes APPROVED. Either current stage can reject/return with reason. Owner Save/Resubmit preserves old history, restarts stage1 and rejects stale writes. The list filter intersects backend ownership/either-reviewer scope, and one aggregate query returns five-state counts and final-approved category totals without duplicate requests.
+
+Three additive migrations preserve the original four migration checksums and terminal history. A guarded dry-run/apply upgrade adds validated final assignments only to open legacy rows and preserves timestamps/revisions/events. DB checks block old-client single-stage open writes and initial-stage finalization. The main delivery workflow enters new-image maintenance before schema/backfill and resumes only after the waited migration succeeds; failures stay in maintenance for forward correction. Review docs/sprints/final-rollout.md before any main release.
+
+Verification on exact source2efbda81d15a403e517f89b32f337b91e407c84b: npm run build PASS;197/197 full unit/API/SQL/actual populated upgrade tests;26/26 Chromium browser tests, no failed/skipped/retried tests. Local browser was external Chromium158 via optional executable override; hosted pinned-browser/Docker execution is separate and pending. Meaningful original RED0/10 is preserved after tests-first commit89d58cd, before production code. No inherited tests were disabled; changed single-stage expectations explicitly require the extra approval/history/revision. Current docs/CI artifact-path updates retain original execution SHA.
+
+Independent review should inspect stage/role/ownership/Origin and revision/race guards; stage2-return/draft/BF-01; filter validation/scope/async UI; exact approved totals; migration preservation/guard validation and maintenance/failure recovery. Actual live final-reviewer preflight, final main/cloud deployment and independent UAT remain pending. No author approval or production deployment is claimed. All detailed evidence and earlier failures are indexed in docs/evidence/final/verification.md.

@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> club-expense-approval@0.1.0 db:migrate
+> prisma migrate deploy && npm run db:upgrade-reviewers -- --apply
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "test_lab7_8824d31a4e53c109", schema "public" at "127.0.0.1:55432"
+
+7 migrations found in prisma/migrations
+
+Applying migration `20261210000200_guard_legacy_writes`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261210000200_guard_legacy_writes/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> club-expense-approval@0.1.0 db:upgrade-reviewers
+> node --env-file-if-exists=.env --import tsx server/src/upgrade-reviewers-cli.ts --apply
+
+Open reviewer upgrade: {"candidates":0,"updated":0,"dryRun":false}

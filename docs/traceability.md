@@ -1,3 +1,26 @@
+# Final requirement-to-verification matrix - 10 December 2026
+
+Candidate implementation 2efbda8. This section supersedes the current-status labels in historical checkpoint tables below. Actual execution counts and exact tested source are in [Final verification](evidence/final/verification.md). Peer/UAT/main/cloud acceptance are pending; implemented local verification never means deployed acceptance.
+
+| Requirement | Feature / sprint | AC or target | Actual verification path and test IDs | Candidate status |
+|---|---|---|---|---|
+| FR-01 | F-01 / 1 | AC01–03 | server/test/auth.test.ts, canonical-origin.test.ts; session/live-role/Origin regression | Retained; local regression |
+| FR-02, BR-01/02 | F-02 / 1 + Lab7/F-07 | AC04–06, AC-L7-01–07, AC-F07-01 | expense-requests.test.ts; category-limits*.test.ts; final-workflows.test.ts T-F07-01/02 | Implemented; limits/assignments/readback |
+| FR-03, BR-03/04/07 | F-03 / 1 + F-07 | AC06–10, AC-F07-02/03/04/06 | expense-requests.test.ts; expense-decision.test.ts; final-workflows.test.ts T-F07-02/03/04/06 and SQL invariants | Implemented; stages/reasons/security/races |
+| FR-04, BR-05 | F-04 / 2 + F-07 | AC-F04-01–05, AC-F07-04/05 | return-resubmit-summary.test.ts; final-workflows.test.ts; client/test/final-workflows.spec.ts | Implemented; return from either stage |
+| FR-05, BR-06/09 | F-05 / 2 + F-07 | AC-F05-01–11, AC-F07-05 | return-resubmit-summary.test.ts; client/test/f05-draft-recovery.spec.ts incl BF-01; stage2-return browser journey | Implemented; explicit Save/reset/old history |
+| FR-06 | F-06 / 3 | AC-F06-01–06 | return-resubmit-summary.test.ts T-F06-*; final-workflows.test.ts T-F06-05/06; both final browser journeys | Implemented; scoped counts and all category totals |
+| FR-07, BR-08/09 | F-07 / 3 | AC-F07-01–08 | final-workflows.test.ts all T-F07-*; final-upgrade.test.ts actual historical migration chain, guarded dry-run/apply/idempotence; client/test/final-workflows.spec.ts | Implemented; two-stage/legacy preservation |
+| FR-08, BR-10 | F-08 / 3 | AC-F08-01–05 | final-workflows.test.ts T-F08-01/02/03/05; client/test/final-workflows.spec.ts T-F08-04/05 | Implemented; API scope/invalids/order and UI loading/error/empty/retry |
+| NFR-01 | Cross-cutting / 1–3 | All protected APIs deny anonymous/wrong role/unowned/unassigned; forbidden writes change no fields/history | auth, expense-requests, category-limits-additional and final-workflows T-F07-03/T-F08-02/03/T-F06-05/06; server-derived controls supplement actual HTTP checks | Local actual access checks; no fabricated performance measurement |
+| NFR-02 | Persistence / 1–3 | Same PostgreSQL records/history after new app/client and expected deployment restart | expense-requests T-08; return-resubmit-summary restart cases; final-workflows T-F07-07; final-upgrade before/after snapshots and fresh client | Local actual readback; final live redeploy/readback pending |
+
+F-07 AC07 maps to final-upgrade.test.ts and the rollout/startup/maintenance/SQL-guard tests. AC08 maps to the combined summary/filter/browser tests. F-08 AC04 includes both roles under controlled list failure/loading and retry, without replacing real backend permission tests. Test excerpts and actual pass/fail/skip counts are retained in the ledger, not inferred from planning.
+
+---
+
+## Retained historical matrices and execution checkpoints
+
 # Full requirement-to-verification matrix — current candidate
 
 **Current Lab7 candidate,27 November 2026:** [Lab7 local GREEN evidence](labs/lab-07/green-verification-2026-11-27.md) and the appended AC-L7/STS map supersede only current BR-01/F-02/F-05 amount-policy status. Original requirement IDs, D2/Sprint1 evidence and earlier failed RED attempts remain historical records. No new-policy code approval/integration/deployment is claimed.

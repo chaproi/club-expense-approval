@@ -1,3 +1,18 @@
+# Final candidate SRS update - 10 December 2026
+
+Final source 2efbda8 implements the retained baseline FR-01–08, BR-01–10 and NFR-01/02. Candidate implementation is distinct from independent acceptance/deployment. The original requirement IDs and historical descriptions below remain traceable; the following Final elaborations govern this branch:
+
+- BR-02/03/08: server assigns two distinct REVIEWER accounts, neither the owner, from explicit configuration. Missing/invalid assignment503 with no write. Either assigned reviewer can read; only the current stage can decide. Anonymous401, wrong role403, hidden record404; permitted but wrong/stale stage409.
+- BR-04/05/09: SUBMITTED/stage1 -> PENDING_FINAL_REVIEW/stage2 -> APPROVED. Either current stage can reject or return with reason. Owner edits only RETURNED; resubmission resets stage1. State+stage+revision predicates and a transaction enforce one event per successful write. All mutable decisions require expectedRevision; legacy no-revision requests409.
+- FR-06: five current-status counts and approvedAmountByCategory for EQUIPMENT/ACTIVITY/TRAVEL are database aggregates over either reviewer assignment. Only final APPROVED and unchanged historical final records enter amounts; intermediate approvals contribute zero.
+- FR-08/BR-10: list API accepts no filter or exactly one supported status. Unknown/empty/repeated/forged query keys400. Selection never broadens the owner/either-reviewer authorization predicate. New final-assignment index supports the second authorized list path.
+- NFR-01: actual API denials plus SQL current-stage/assignment checks are tested; UI visibility is supplementary. NFR-02: fresh app/client readback, populated four-migration upgrade and unchanged old-event snapshots are tested. Final live redeployment/readback is pending; no invented performance target is substituted.
+- Legacy terminal rows and old event values stay unchanged and display Historical single-stage decision. Every open legacy request receives an explicitly validated final reviewer before startup. The migration job enters maintenance, schema/backfill validates the old-client write guard, and only then resumes access. Failure stays in maintenance for forward recovery.
+
+Feature/AC/STS mapping and actual local results are in [Final traceability](traceability.md) and [verification](evidence/final/verification.md). Independent review/UAT/main release/deployment are pending.
+
+## Retained baseline and historical elaborations
+
 # Current product SRS — Deliverable 2 working baseline
 
 **27 November 2026 — Lab 7 candidate amendment:** BR-01 below uses the peer-reviewed category-pair contract (PR50), implemented locally at ec10dd4 and verified with supplementary tests at a0d1e9d. [Lab7 local GREEN evidence](labs/lab-07/green-verification-2026-11-27.md). This feature-branch rule is not yet peer-code-approved, integrated or deployed. Main cc6b04c retains the historical uniform100000 policy. Earlier v0.4 status prose remains a historical D2 checkpoint; the original Sprint1 baseline is unchanged. Instructor/TA approval is **Not required under updated instructor announcement**.

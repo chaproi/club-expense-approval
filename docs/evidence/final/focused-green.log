@@ -1,0 +1,18 @@
+✔ T-F07-01: missing, equal, nonexistent and non-reviewer final assignments fail with no writes (627.041423ms)
+✔ T-F07-02: only second approval finalizes; ordered events retain stage/revision and no private data (53.261582ms)
+✔ T-F07-03: current-stage controls, wrong principals, no-revision and Origin never mutate (79.42107ms)
+✔ T-F07-04: either current stage rejects with trimmed reason; invalid reasons are read-only (108.323728ms)
+✔ T-F07-05: return from either stage, save and resubmit resets stage1 and rejects old rounds (123.44802ms)
+✔ T-F07-06: parallel decisions at each stage append exactly one event (44.055992ms)
+✔ T-F08-02: malformed, duplicate and forged filters rejected, anonymous remains denied (19.993139ms)
+✔ T-F08-01/03/05: filters intersect owner/both-reviewer scope and preserve deterministic order (110.444826ms)
+✔ T-F06-05/06: only final approvals enter scoped per-category totals once (56.811994ms)
+✔ T-F07-07/NFR-02: complete workflow and summary survive new app/client; terminal legacy stays readable (67.405312ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1675.775223
