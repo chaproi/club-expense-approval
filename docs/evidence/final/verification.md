@@ -52,7 +52,7 @@ Selected screenshots: [final approval/totals/filter](two-stage-approved.png), [r
 | F-06/F-07/F-08 implementation and local verification | Complete at tested source; no in-scope feature left Planned in this candidate |
 | Independent contract/code review | Pending real external peer review |
 | Sprint3 staging preparation | Existing stale staging branch was verified an ancestor and fast-forwarded to accepted main c259afe; Final feature not integrated |
-| Publish Final feature branch/PR | Blocked: automatic approval review rejected git push because explicit authorization for publishing source to this repository destination was missing; no alternate route attempted. Await user authorization for chaproi/club-expense-approval, feat/issue-38-final-workflows, and a PR into staging/sprint-3. |
+| Publish Final feature branch/PR | User explicitly authorized review, necessary fixes, publication to chaproi/club-expense-approval and PR creation into staging/sprint-3 on10December2026. The earlier automatic push rejection is historical; no alternate route was used. Publication/CI receipts will be recorded after execution. |
 | Hosted CI and Docker build | Not executed for this candidate. Local Docker executable/daemon unavailable; await branch/PR publication and hosted check. |
 | Final main release/cloud deployment/live migration/readback | Not executed; baseline production not replaced |
 | Independent Final UAT/retests | Pending; developer automated checks do not replace independent acceptance |
