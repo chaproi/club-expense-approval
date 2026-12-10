@@ -1,3 +1,22 @@
+# Final candidate System-Level SDS - 10 December 2026
+
+Source 2efbda8; React/Vite -> same-origin Express -> Prisma/PostgreSQL; auth/session/Origin guards remain server-enforced. Historical designs follow after this current section.
+
+| Component | Final candidate design |
+|---|---|
+| ExpenseRequest | Preserve requesterId and assignedReviewerId; add nullable finalReviewerId FK, currentStage1/2, second-reviewer list index. New records require distinct roles/identities. Nullable final is retained only for old terminal records after upgrade. |
+| State machine | SUBMITTED/stage1 approve -> PENDING_FINAL_REVIEW/stage2; only stage2 approve -> APPROVED. Either current stage reject/return with reason. RETURNED Save remains current stage; explicit resubmit resets stage1. |
+| RequestEvent | Preserve all old values; new records add stage and resulting revision. Unique(requestId,revision) plus transactional compare/update enforces exact events. Initial approval event PENDING_FINAL_REVIEW differs from final APPROVED. Old event stage/revision stay null. |
+| Backend access | Owner-only read/edit/resubmit. Reviewer reads where initial OR final assignment matches. A server-derived canDecide flag reflects current state/stage; role/owner/state/stage/revision checks remain mandatory in writes. Safe DTOs contain reviewer display names, approvalMode, currentStage and event metadata, never passwords/session/ownership IDs. |
+| Filters | Parse the original query; zero keys or exactly one known status; intersect DB access predicate. Return items ordered createdAt DESC/id DESC. UI refetches with cancellation and hides stale results during selection/loading/error. |
+| Summary | One GROUP BY status,category with access predicate, count and sum. Explicit five-state zeros and three-category zeros. Only APPROVED sums; OR assignment never duplicates a request. |
+| Migration/release | Three additive migrations; original four checksums retained. Enter new-image maintenance503/Retry-After before schema change. NOT VALID guard rejects old-client open inserts immediately; transactional validated reviewer backfill preserves old fields/timestamps/history and validates guard. Startup rejects unupgraded opens. Resume new application only on successful job. |
+| Recovery | Schema additions are retained. Failure leaves maintenance active; correct reviewed configuration/data ownership, rerun dry-run/apply and complete new release. No reset/seed, history rewrite, or rollback to an image that cannot read intermediate state. |
+
+Configuration: DATABASE_URL, APP_ORIGIN, PORT, DEFAULT_REVIEWER_EMAIL, FINAL_REVIEWER_EMAIL; MAINTENANCE_MODE is pipeline-controlled and normally false. Runtime and migration job both receive explicit final-reviewer email. Local seeds still create the same four synthetic accounts. Details: [rollout](sprints/final-rollout.md), [contracts](contracts/f-07-two-stage.md), [verification](evidence/final/verification.md).
+
+## Historical system design (retained)
+
 # System-Level SDS — Deliverable 2 working design
 
 24 Nov 2026 · v0.4-candidate; historical/current/target differences explicit

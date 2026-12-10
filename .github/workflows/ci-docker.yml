@@ -85,8 +85,8 @@ jobs:
       - name: Run Playwright tests
         run: |
           set -o pipefail
-          mkdir -p docs/evidence/deliverable-2
-          npm run test:e2e 2>&1 | tee docs/evidence/deliverable-2/ci-browser-results.txt
+          mkdir -p docs/evidence/final
+          npm run test:e2e 2>&1 | tee docs/evidence/final/ci-browser-results.txt
 
       - name: Retain selected browser evidence
         if: always()
@@ -95,7 +95,8 @@ jobs:
           name: browser-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             docs/evidence/deliverable-2/*.png
-            docs/evidence/deliverable-2/ci-browser-results.txt
+            docs/evidence/final/*.png
+            docs/evidence/final/ci-browser-results.txt
           if-no-files-found: ignore
           retention-days: 14
 

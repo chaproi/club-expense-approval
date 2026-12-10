@@ -8,19 +8,21 @@ const database = new PrismaClient({ datasourceUrl: process.env.TEST_DATABASE_URL
 const password = runId;
 const requesterEmail = `requester-${runId}@example.test`;
 const reviewerEmail = `reviewer-${runId}@example.test`;
+const finalEmail = `final-${runId}@example.test`;
 
 test.beforeAll(async () => {
   const passwordHash = await hash(password);
   await database.user.createMany({ data: [
     { email: requesterEmail, displayName: "E2E Requester", role: "REQUESTER", passwordHash },
     { email: reviewerEmail, displayName: "E2E Reviewer", role: "REVIEWER", passwordHash },
+    { email: finalEmail, displayName: "E2E Final Reviewer", role: "REVIEWER", passwordHash },
   ] });
 });
 
 test.afterAll(async () => {
   try {
     await database.expenseRequest.deleteMany({ where: { requester: { email: requesterEmail } } });
-    await database.user.deleteMany({ where: { email: { in: [requesterEmail, reviewerEmail] } } });
+    await database.user.deleteMany({ where: { email: { in: [requesterEmail, reviewerEmail, finalEmail] } } });
   } finally {
     await database.$disconnect();
   }
@@ -58,7 +60,7 @@ test("T-09: requester submits, reviewer approves or rejects, and requester reads
   await login(page, reviewerEmail);
   await page.getByRole("button", { name: approvalTitle, exact: true }).click();
   await page.getByRole("button", { name: "Approve", exact: true }).click();
-  await expect(page.getByText("APPROVED by E2E Reviewer", { exact: false })).toBeVisible();
+  await expect(page.getByText("PENDING_FINAL_REVIEW by E2E Reviewer", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: rejectionTitle, exact: true }).click();
   await page.getByLabel("Rejection reason").fill("   ");
   await page.getByRole("button", { name: "Reject", exact: true }).click();
@@ -66,11 +68,15 @@ test("T-09: requester submits, reviewer approves or rejects, and requester reads
   await page.getByLabel("Rejection reason").fill("  Please provide the activity details  ");
   await page.getByRole("button", { name: "Reject", exact: true }).click();
   await expect(page.getByText("REJECTED by E2E Reviewer", { exact: false })).toBeVisible();
+  await logout(page); await login(page, finalEmail);
+  await page.getByRole("button", { name: approvalTitle, exact: true }).click();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await expect(page.getByText("APPROVED by E2E Final Reviewer", { exact: false })).toBeVisible();
   await logout(page);
   await login(page, requesterEmail);
   await page.reload();
   await page.getByRole("button", { name: approvalTitle, exact: true }).click();
-  await expect(page.getByText("APPROVED by E2E Reviewer", { exact: false })).toBeVisible();
+  await expect(page.getByText("PENDING_FINAL_REVIEW by E2E Reviewer", { exact: false })).toBeVisible();
   await expect(page.getByRole("region", { name: "Request details" }).getByRole("button")).toHaveCount(0);
   await page.getByRole("button", { name: rejectionTitle, exact: true }).click();
   await expect(page.getByText("Please provide the activity details", { exact: true })).toBeVisible();
@@ -88,14 +94,14 @@ test("reviewer reloads the latest status after a stale decision returns 409", as
   const expense = await database.expenseRequest.findFirstOrThrow({ where: { title, requester: { email: requesterEmail } } });
   const externalDecision = await page.request.post(`/api/expense-requests/${expense.id}/decision`, {
     headers: { Origin: "http://127.0.0.1:4173" },
-    data: { decision: "APPROVED" },
+    data: { decision: "APPROVED", expectedRevision: expense.revision },
   });
   expect(externalDecision.status()).toBe(200);
   const conflict = page.waitForResponse((response) => response.url().endsWith("/decision") && response.status() === 409);
   await page.getByRole("button", { name: "Approve", exact: true }).click();
   await conflict;
   await expect(page.getByRole("alert")).toContainText("already been decided");
-  await expect(page.getByText("APPROVED by E2E Reviewer", { exact: false })).toBeVisible();
+  await expect(page.getByText("PENDING_FINAL_REVIEW by E2E Reviewer", { exact: false })).toBeVisible();
   await expect(page.getByRole("button", { name: "Approve", exact: true })).toHaveCount(0);
 });
 
@@ -113,7 +119,7 @@ test("T-F04-05/T-F05-06/T-F06-04: return, saved correction, resubmit and final r
   await page.getByRole("button", { name: "Return for correction", exact: true }).click();
   await expect(page.getByText("RETURNED by E2E Reviewer", { exact: false })).toBeVisible();
   await expect(page.getByTestId("summary-RETURNED")).toHaveText(String(returnedBefore + 1));
-  await page.screenshot({ path: "docs/evidence/deliverable-2/return-summary.png", fullPage: true });
+  await page.screenshot({ path: "docs/evidence/final/return-summary.png", fullPage: true });
   await logout(page); await login(page, requesterEmail);
   await page.getByRole("button", { name: title, exact: true }).click();
   await expect(page.getByText("Please correct the travel amount", { exact: true })).toBeVisible();
@@ -129,12 +135,18 @@ test("T-F04-05/T-F05-06/T-F06-04: return, saved correction, resubmit and final r
   await page.getByRole("button", { name: corrected, exact: true }).click();
   await page.getByRole("button", { name: "Approve", exact: true }).click();
   await expect(page.getByTestId("summary-RETURNED")).toHaveText(String(returnedBefore));
+  await expect(page.getByText("Initial review approved. Waiting for final review.")).toBeVisible();
+  await expect(page.getByTestId("summary-APPROVED")).toHaveText(String(approvedBefore));
+  await logout(page); await login(page, finalEmail);
+  await page.getByRole("button", { name: corrected, exact: true }).click();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
   await expect(page.getByTestId("summary-APPROVED")).toHaveText(String(approvedBefore + 1));
+  await expect(page.getByTestId("approved-TRAVEL")).toHaveText("450 baht");
   await logout(page); await login(page, requesterEmail); await page.reload();
   await page.getByRole("button", { name: corrected, exact: true }).click();
   const saved = await database.expenseRequest.findFirstOrThrow({ where: { title: corrected, requester: { email: requesterEmail } }, include: { events: { orderBy: [{ createdAt: "asc" }, { id: "asc" }] } } });
   expect(saved.category).toBe("TRAVEL"); expect(saved.amountBaht).toBe(450); expect(saved.status).toBe("APPROVED");
-  expect(saved.events.map(e => e.type)).toEqual(["SUBMITTED", "RETURNED", "EDITED", "RESUBMITTED", "APPROVED"]);
+  expect(saved.events.map(e => e.type)).toEqual(["SUBMITTED", "RETURNED", "EDITED", "RESUBMITTED", "PENDING_FINAL_REVIEW", "APPROVED"]);
   await expect(page.getByRole("region", { name: "Request details" }).getByRole("button")).toHaveCount(0);
-  await page.screenshot({ path: "docs/evidence/deliverable-2/resubmitted-final-history.png", fullPage: true });
+  await page.screenshot({ path: "docs/evidence/final/resubmitted-final-history.png", fullPage: true });
 });

@@ -28,6 +28,7 @@ services:
     command: ["npm", "run", "db:migrate"]
     environment:
       DATABASE_URL: *database-url
+      FINAL_REVIEWER_EMAIL: reviewer2@example.test
     depends_on:
       db:
         condition: service_healthy
@@ -37,6 +38,7 @@ services:
     build: .
     environment:
       DATABASE_URL: *database-url
+      FINAL_REVIEWER_EMAIL: reviewer2@example.test
       APP_ORIGIN: http://localhost:3000
       DEFAULT_REVIEWER_EMAIL: reviewer1@example.test
     ports:
@@ -52,6 +54,7 @@ services:
     command: ["npm", "run", "db:seed"]
     environment:
       DATABASE_URL: *database-url
+      FINAL_REVIEWER_EMAIL: reviewer2@example.test
       SEED_DEMO_PASSWORD: "${LAB5_DEMO_PASSWORD:-}"
     depends_on:
       migrate:

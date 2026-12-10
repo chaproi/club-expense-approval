@@ -19,6 +19,7 @@ const accounts = {
   owner: { email: `owner-${uniqueId}@example.test`, displayName: "Expense Owner", role: "REQUESTER" },
   other: { email: `other-${uniqueId}@example.test`, displayName: "Other Requester", role: "REQUESTER" },
   assigned: { email: `assigned-${uniqueId}@example.test`, displayName: "Assigned Reviewer", role: "REVIEWER" },
+  final: { email: `final-${uniqueId}@example.test`, displayName: "Final Reviewer", role: "REVIEWER" },
   unrelated: { email: `unrelated-${uniqueId}@example.test`, displayName: "Unassigned Reviewer", role: "REVIEWER" },
 } as const;
 const cookies = new Map<keyof typeof accounts, string>();
@@ -34,7 +35,7 @@ before(async () => {
 
   await startServer();
 
-  for (const actor of ["owner", "other", "assigned", "unrelated"] as const) {
+  for (const actor of ["owner", "other", "assigned", "final", "unrelated"] as const) {
     const response = await fetch(`${apiUrl}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Origin: appOrigin },
@@ -48,7 +49,7 @@ before(async () => {
 });
 
 async function startServer() {
-  const app = createApp({ database, appOrigin, defaultReviewerEmail: accounts.assigned.email });
+  const app = createApp({ database, appOrigin, defaultReviewerEmail: accounts.assigned.email, finalReviewerEmail: accounts.final.email });
   server = await new Promise<Server>((resolve, reject) => {
     const listener = app.listen(0, "127.0.0.1", () => resolve(listener));
     listener.once("error", reject);
@@ -200,7 +201,7 @@ test("T-03 extension: anonymous requests cannot list, read, submit or decide exp
   assert.equal((await expenseRequest()).status, 401);
   assert.equal((await expenseRequest(undefined, "/unknown")).status, 401);
   assert.equal((await expenseRequest(undefined, "", "POST", validExpense)).status, 401);
-  assert.equal((await expenseRequest(undefined, "/unknown/decision", "POST", { decision: "APPROVED" })).status, 401);
+  assert.equal((await expenseRequest(undefined, "/unknown/decision", "POST", { decision: "APPROVED", expectedRevision: 0 })).status, 401);
 });
 
 async function submitForDecision() {
@@ -211,19 +212,22 @@ async function submitForDecision() {
 
 test("T-07: assigned reviewer approves or rejects and the owner reads the recorded decision", async () => {
   const approved = await submitForDecision();
-  const approval = await expenseRequest("assigned", `/${approved.id}/decision`, "POST", { decision: "APPROVED" });
+  const approval = await expenseRequest("assigned", `/${approved.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 0 });
   assert.equal(approval.status, 200);
-  assert.equal((await approval.json()).status, "APPROVED");
+  assert.equal((await approval.json()).status, "PENDING_FINAL_REVIEW");
+  const finalApproval = await expenseRequest("final", `/${approved.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 1 });
+  assert.equal(finalApproval.status, 200);
+  assert.equal((await finalApproval.json()).status, "APPROVED");
 
   const rejected = await submitForDecision();
   for (const reason of ["", "   ", "x".repeat(301), "invalid\0reason", "\ud800"]) {
-    const invalid = await expenseRequest("assigned", `/${rejected.id}/decision`, "POST", { decision: "REJECTED", reason });
+    const invalid = await expenseRequest("assigned", `/${rejected.id}/decision`, "POST", { decision: "REJECTED", reason, expectedRevision: 0 });
     assert.equal(invalid.status, 400);
     const unchanged = await expenseRequest("owner", `/${rejected.id}`);
     assert.deepEqual(await unchanged.json(), rejected);
   }
   const rejection = await expenseRequest("assigned", `/${rejected.id}/decision`, "POST", {
-    decision: "REJECTED", reason: "  Missing activity details  ",
+    decision: "REJECTED", reason: "  Missing activity details  ", expectedRevision: 0,
   });
   assert.equal(rejection.status, 200);
   const saved = await expenseRequest("owner", `/${rejected.id}`);
@@ -240,43 +244,43 @@ test("T-07: assigned reviewer approves or rejects and the owner reads the record
 test("T-06 / T-10: requesters, unassigned reviewers and a self-reviewer cannot decide", async () => {
   const expense = await submitForDecision();
   const path = `/${expense.id}/decision`;
-  assert.equal((await expenseRequest("owner", path, "POST", { decision: "APPROVED" })).status, 403);
-  assert.equal((await expenseRequest("unrelated", path, "POST", { decision: "APPROVED" })).status, 404);
-  assert.equal((await expenseRequest("assigned", path, "POST", { decision: "APPROVED" }, "http://untrusted.example")).status, 403);
+  assert.equal((await expenseRequest("owner", path, "POST", { decision: "APPROVED", expectedRevision: 0 })).status, 403);
+  assert.equal((await expenseRequest("unrelated", path, "POST", { decision: "APPROVED", expectedRevision: 0 })).status, 404);
+  assert.equal((await expenseRequest("assigned", path, "POST", { decision: "APPROVED", expectedRevision: 0 }, "http://untrusted.example")).status, 403);
   assert.deepEqual(await (await expenseRequest("owner", `/${expense.id}`)).json(), expense);
 
   const reviewer = await database.user.findUniqueOrThrow({ where: { email: accounts.assigned.email } });
   const selfRequest = await database.expenseRequest.create({
     data: {
-      ...validExpense, category: "ACTIVITY", requesterId: reviewer.id, assignedReviewerId: reviewer.id,
+      ...validExpense, category: "ACTIVITY", requesterId: reviewer.id, assignedReviewerId: reviewer.id, status: "APPROVED",
       events: { create: { actorId: reviewer.id, type: "SUBMITTED" } },
     },
   });
-  const selfDecision = await expenseRequest("assigned", `/${selfRequest.id}/decision`, "POST", { decision: "APPROVED" });
+  const selfDecision = await expenseRequest("assigned", `/${selfRequest.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 0 });
   assert.equal(selfDecision.status, 403);
   const saved = await database.expenseRequest.findUniqueOrThrow({
     where: { id: selfRequest.id }, include: { events: true },
   });
-  assert.equal(saved.status, "SUBMITTED");
+  assert.equal(saved.status, "APPROVED");
   assert.equal(saved.events.length, 1);
 });
 
 test("T-11: sequential decisions return 200 then 409 and keep one decision event", async () => {
   const expense = await submitForDecision();
   const path = `/${expense.id}/decision`;
-  assert.equal((await expenseRequest("assigned", path, "POST", { decision: "APPROVED" })).status, 200);
-  assert.equal((await expenseRequest("assigned", path, "POST", { decision: "REJECTED", reason: "Too late" })).status, 409);
+  assert.equal((await expenseRequest("assigned", path, "POST", { decision: "APPROVED", expectedRevision: 0 })).status, 200);
+  assert.equal((await expenseRequest("assigned", path, "POST", { decision: "REJECTED", reason: "Too late", expectedRevision: 0 })).status, 409);
   const saved = await (await expenseRequest("owner", `/${expense.id}`)).json();
-  assert.equal(saved.status, "APPROVED");
-  assert.deepEqual(saved.history.map((event: { type: string }) => event.type), ["SUBMITTED", "APPROVED"]);
+  assert.equal(saved.status, "PENDING_FINAL_REVIEW");
+  assert.deepEqual(saved.history.map((event: { type: string }) => event.type), ["SUBMITTED", "PENDING_FINAL_REVIEW"]);
 });
 
 test("T-11: concurrent decisions produce one success, one conflict and one decision event", async () => {
   const expense = await submitForDecision();
   const path = `/${expense.id}/decision`;
   const responses = await Promise.all([
-    expenseRequest("assigned", path, "POST", { decision: "APPROVED" }),
-    expenseRequest("assigned", path, "POST", { decision: "REJECTED", reason: "Concurrent rejection" }),
+    expenseRequest("assigned", path, "POST", { decision: "APPROVED", expectedRevision: 0 }),
+    expenseRequest("assigned", path, "POST", { decision: "REJECTED", reason: "Concurrent rejection", expectedRevision: 0 }),
   ]);
   assert.deepEqual(responses.map((response) => response.status).sort(), [200, 409]);
   const saved = await (await expenseRequest("owner", `/${expense.id}`)).json();
@@ -287,7 +291,7 @@ test("T-11: concurrent decisions produce one success, one conflict and one decis
 
 test("T-08: owner reads the decision after restarting the app and database client", async () => {
   const expense = await submitForDecision();
-  const decided = await expenseRequest("assigned", `/${expense.id}/decision`, "POST", { decision: "APPROVED" });
+  const decided = await expenseRequest("assigned", `/${expense.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 0 });
   assert.equal(decided.status, 200);
   const expected = await decided.json();
   await stopServer();

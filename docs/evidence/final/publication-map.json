@@ -1,0 +1,56 @@
+{
+  "repository": "chaproi/club-expense-approval",
+  "reason": "Local Git transport had no credentials; the authorized GitHub connector recreated the ordered commits. Author/committer metadata changes commit IDs. Every uploaded blob and complete tree was checked against the original local Git object. Raw original commit objects preserve independently verifiable local provenance.",
+  "testedLocalSource": "2efbda81d15a403e517f89b32f337b91e407c84b",
+  "equivalentPublishedSource": "129ef97e47f6b149761274d67d50d6bf4dfcb98f",
+  "commits": [
+    {
+      "local": "5541441f195dcd33021f890da93b47b6accd016e",
+      "remote": "806bd10a9bdcfb15688921c89bb39a84f79ac5d8",
+      "tree": "0cb7657a950790d7a32f8f5df240a8e5015cdcdc",
+      "rawCommitBase64": "dHJlZSAwY2I3NjU3YTk1MDc5MGQ3YTMyZjhmNWRmMjQwYThlNTAxNWNkY2RjCnBhcmVudCBjMjU5YWZlNDVlYjQ5MzExYzFmN2JiOWUxNjZjNDQ0MzA0MWI5YjgyCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5Njg5OTUyNyArMDcwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTY4OTk1MjcgKzA3MDAKCmRvY3M6IHNwZWNpZnkgZmluYWwgdHdvLXN0YWdlIHdvcmtmbG93IGFuZCB2ZXJpZmljYXRpb24gYmVmb3JlIGltcGxlbWVudGF0aW9uCg=="
+    },
+    {
+      "local": "89d58cd511a4cfc85977bbfe5310ef3339a23065",
+      "remote": "ecdf1fdaab1c4695b0c9d0f6dfad1ab4955af8f7",
+      "tree": "5e054f636d0dc8a9fa7c31e31a2920fe48ce508b",
+      "rawCommitBase64": "dHJlZSA1ZTA1NGY2MzZkMGRjOGE5ZmE3YzMxZTMxYTI5MjBmZTQ4Y2U1MDhiCnBhcmVudCA1NTQxNDQxZjE5NWRjZDMzMDIxZjg5MGRhOTNiNDdiNmFjY2QwMTZlCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5Njg5OTYxNSArMDcwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTY4OTk2MTUgKzA3MDAKCnRlc3Q6IGRlZmluZSBmaW5hbCB3b3JrZmxvdywgc3RhZ2UgZ3VhcmRzLCBmaWx0ZXJzIGFuZCB0b3RhbHMgYmVmb3JlIGltcGxlbWVudGF0aW9uCg=="
+    },
+    {
+      "local": "17731276a428ee40ab7f20775934d5791105d74b",
+      "remote": "0b5811513425addf54e626515d6d9b27cee8b9d4",
+      "tree": "a71e01817445d0cc16426baa3cc4073344d34052",
+      "rawCommitBase64": "dHJlZSBhNzFlMDE4MTc0NDVkMGNjMTY0MjZiYWEzY2M0MDczMzQ0ZDM0MDUyCnBhcmVudCA4OWQ1OGNkNTExYTRjZmM4NTk3N2JiZmU1MzEwZWYzMzM5YTIzMDY1CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5Njg5OTc0NSArMDcwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTY4OTk3NDUgKzA3MDAKCnRlc3Q6IHByZXNlcnZlIHRlbiBzZW1hbnRpYyBSRUQgZmFpbHVyZXMgb24gdGhlIGRlcGxveWVkIGJhc2VsaW5lCg=="
+    },
+    {
+      "local": "a5e45339b100abad7ed38131488f1c6584255d8a",
+      "remote": "d08cd0cf5c96597c4622b9e042a1d562fb01c61c",
+      "tree": "fbc550ad04921e6844baed9511af4bbf434471ce",
+      "rawCommitBase64": "dHJlZSBmYmM1NTBhZDA0OTIxZTY4NDRiYWVkOTUxMWFmNGJiZjQzNDQ3MWNlCnBhcmVudCAxNzczMTI3NmE0MjhlZTQwYWI3ZjIwNzc1OTM0ZDU3OTExMDVkNzRiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjkwMDQ0MiArMDcwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTY5MDA0NDIgKzA3MDAKCmZlYXQ6IGNvbXBsZXRlIHR3by1zdGFnZSBhcHByb3ZhbCwgc2NvcGVkIGZpbHRlcnMgYW5kIGZpbmFsIGNhdGVnb3J5IHRvdGFscwo="
+    },
+    {
+      "local": "2efbda81d15a403e517f89b32f337b91e407c84b",
+      "remote": "129ef97e47f6b149761274d67d50d6bf4dfcb98f",
+      "tree": "f7ebaa37340b79e56f24c124e8ee064bc28ae9ac",
+      "rawCommitBase64": "dHJlZSBmN2ViYWEzNzM0MGI3OWU1NmYyNGMxMjRlOGVlMDY0YmMyOGFlOWFjCnBhcmVudCBhNWU0NTMzOWIxMDBhYmFkN2VkMzgxMzE0ODhmMWM2NTg0MjU1ZDhhCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjkwMDYzNCArMDcwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTY5MDA2MzQgKzA3MDAKCnRlc3Q6IGNsYXJpZnkgZmluYWwgdmVyaWZpY2F0aW9uIGFuZCB0eXBlIG1haW50ZW5hbmNlIHJlc3BvbnNlcyBleHBsaWNpdGx5Cg=="
+    },
+    {
+      "local": "c6be8dc29e64c5472add556b8b652df840f9a06d",
+      "remote": "870b20b9d6c1a980225ca03f053b2be593eb03a8",
+      "tree": "3d59519a19370f6b9a108d97fd5052cfd761c6cf",
+      "rawCommitBase64": "dHJlZSAzZDU5NTE5YTE5MzcwZjZiOWExMDhkOTdmZDUwNTJjZmQ3NjFjNmNmCnBhcmVudCAyZWZiZGE4MWQxNWE0MDNlNTE3Zjg5YjMyZjMzN2I5MWU0MDdjODRiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjkwMDgyNyArMDcwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTY5MDA4MjcgKzA3MDAKCmRvY3M6IHJlY29yZCBmaW5hbCB2ZXJpZmljYXRpb24sIHRyYWNlYWJpbGl0eSBhbmQgcmV2aWV3YWJsZSByb2xsb3V0IGhhbmRvZmYK"
+    },
+    {
+      "local": "6f8d6065b126803e74186db74b3e9f0d2bfa9acc",
+      "remote": "f35466b966780fd78eea7950a0039f0624617a64",
+      "tree": "47abff94998c69b40821ebf2e0e301c1310a5def",
+      "rawCommitBase64": "dHJlZSA0N2FiZmY5NDk5OGM2OWI0MDgyMWViZjJlMGUzMDFjMTMxMGE1ZGVmCnBhcmVudCBjNmJlOGRjMjllNjRjNTQ3MmFkZDU1NmI4YjY1MmRmODQwZjlhMDZkCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjkxMzEyMSArMDcwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTY5MTMxMjEgKzA3MDAKCmRvY3M6IHJlY29yZCByZXF1ZXN0ZWQgcHJlLVBSIHJldmlldyBhbmQgcHVibGljYXRpb24gYXV0aG9yaXphdGlvbgo="
+    },
+    {
+      "local": "d3fc741a27fd7a0df5071f1f9a8ba2f2113a0cce",
+      "remote": "46ad9567e5be2177f5c7e968699fe6726250d4ff",
+      "tree": "624a01a886a4d529e35a209f7d398371fc2acb86",
+      "rawCommitBase64": "dHJlZSA2MjRhMDFhODg2YTRkNTI5ZTM1YTIwOWY3ZDM5ODM3MWZjMmFjYjg2CnBhcmVudCA2ZjhkNjA2NWIxMjY4MDNlNzQxODZkYjc0YjNlOWYwZDJiZmE5YWNjCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjkxMzEzNSArMDcwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTY5MTMxMzUgKzA3MDAKCmRvY3M6IGNvcnJlY3QgcmVjb3JkZWQgc291cmNlIG1hbmlmZXN0IGZpbGUgY291bnQK"
+    }
+  ]
+}

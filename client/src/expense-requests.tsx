@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type Dispatch, type FormEvent, type S
 
 const endpoint = "/api/expense-requests";
 const categoryLabels = { EQUIPMENT: "Equipment", ACTIVITY: "Activity", TRAVEL: "Travel" };
+const statuses = ["SUBMITTED", "RETURNED", "PENDING_FINAL_REVIEW", "APPROVED", "REJECTED"] as const;
 const categoryCeilings = { EQUIPMENT: 120000, ACTIVITY: 150000, TRAVEL: 100000 };
 
 function amountPolicy(category: string, amount: string) {
@@ -27,7 +28,11 @@ type Expense = {
 };
 
 type ExpenseWithHistory = Expense & {
-  history: { type: string; actorDisplayName: string; createdAt: string; reason: string | null }[];
+  currentStage: number;
+  approvalMode: "TWO_STAGE" | "LEGACY_SINGLE_STAGE";
+  canDecide: boolean;
+  reviewers: { initial: string; final: string | null };
+  history: { type: string; actorDisplayName: string; createdAt: string; reason: string | null; stage: number | null; revision: number | null }[];
 };
 
 type EditValues = { title: string; category: Expense["category"]; amountBaht: string };
@@ -267,7 +272,11 @@ function ExpenseDetail({ id, role, onRefresh, draft, setDrafts }: {
             <p className="detail-title">{detail.title}</p>
             <p className="detail-amount">{detail.amountBaht.toLocaleString()}<small>baht</small></p>
           </div>
-          {role === "REVIEWER" && detail.status === "SUBMITTED" && (
+          <p className="approval-stage">{detail.approvalMode === "TWO_STAGE"
+            ? `Stage ${detail.currentStage} of 2 · Initial reviewer: ${detail.reviewers.initial} · Final reviewer: ${detail.reviewers.final}`
+            : "Historical single-stage decision"}</p>
+          {detail.status === "PENDING_FINAL_REVIEW" && <p role="status">Initial review approved. Waiting for final review.</p>}
+          {role === "REVIEWER" && detail.canDecide && (
             <div className="decision-panel">
               <button type="button" disabled={pending} onClick={() => void decide({ decision: "APPROVED" })}>Approve</button>
               <form onSubmit={reject}>
@@ -301,7 +310,7 @@ function ExpenseDetail({ id, role, onRefresh, draft, setDrafts }: {
           <ol className="history">
             {detail.history.map((event, index) => (
               <li key={index}>
-                <div className="history-line">{event.type} by {event.actorDisplayName}<time dateTime={event.createdAt}>{new Date(event.createdAt).toLocaleString()}</time></div>
+                <div className="history-line">{event.type} by {event.actorDisplayName}{event.stage !== null && <span className="event-stage"> · Stage {event.stage}</span>}<time dateTime={event.createdAt}>{new Date(event.createdAt).toLocaleString()}</time></div>
                 {event.reason && <p>{event.reason}</p>}
               </li>
             ))}
@@ -331,7 +340,7 @@ function ExpenseDetail({ id, role, onRefresh, draft, setDrafts }: {
           </li>
         ))}</ul>
       )}
-      {loadError?.kind === "failed" && role === "REQUESTER" && (
+      {loadError?.kind === "failed" && (
         <button type="button" onClick={refreshDetail}>Retry loading latest details</button>
       )}
     </section>
@@ -343,6 +352,7 @@ export function ExpenseRequests({ role }: { role: "REQUESTER" | "REVIEWER" }) {
   const [drafts, setDrafts] = useState<Drafts>(() => new Map());
   const [items, setItems] = useState<Expense[] | null>(null);
   const [listError, setListError] = useState(false);
+  const [statusFilter, setStatusFilter] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
   const [pending, setPending] = useState(false);
@@ -354,8 +364,10 @@ export function ExpenseRequests({ role }: { role: "REQUESTER" | "REVIEWER" }) {
   useEffect(() => {
     const controller = new AbortController();
     async function loadList() {
+      setItems(null);
+      setListError(false);
       try {
-        const response = await fetch(endpoint, { signal: controller.signal });
+        const response = await fetch(endpoint + (statusFilter ? "?status=" + encodeURIComponent(statusFilter) : ""), { signal: controller.signal });
         if (!response.ok) throw new Error("Could not load expense requests.");
         const { items } = await response.json();
         if (!controller.signal.aborted) {
@@ -369,7 +381,7 @@ export function ExpenseRequests({ role }: { role: "REQUESTER" | "REVIEWER" }) {
 
     void loadList();
     return () => controller.abort();
-  }, [refresh]);
+  }, [refresh, statusFilter]);
 
   async function submitExpense(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -437,14 +449,20 @@ export function ExpenseRequests({ role }: { role: "REQUESTER" | "REVIEWER" }) {
         </form>
       )}
       <div className="panel list-panel"><div className="panel-heading"><h3>Requests</h3>{items && <span className="record-count">{items.length} {items.length === 1 ? "request" : "requests"}</span>}</div>
+      <p><label htmlFor="request-status-filter">Filter by status</label>{" "}
+        <select id="request-status-filter" value={statusFilter} onChange={event => { setItems(null); setListError(false); setStatusFilter(event.currentTarget.value); setSelectedId(null); }}>
+          <option value="">All statuses</option>
+          {statuses.map(status => <option key={status} value={status}>{status.replaceAll("_", " ")}</option>)}
+        </select>
+      </p>
       {listError ? (
         <div className="empty-list">
           <p role="alert">Could not load expense requests.</p>
-          {role === "REQUESTER" && <button type="button" onClick={() => setRefresh(count => count + 1)}>Retry loading requests</button>}
+          <button type="button" onClick={() => setRefresh(count => count + 1)}>Retry loading requests</button>
         </div>
       ) : !items ? (
         <p role="status" className="loading">Loading expense requests…</p>
-      ) : items.length === 0 ? <p className="empty-list">No expense requests yet.</p> : (
+      ) : items.length === 0 ? <p className="empty-list">{statusFilter ? "No requests match this status." : "No expense requests yet."}</p> : (
         <ul className="request-list">
           {items.map((item) => (
             <li key={item.id}>
@@ -467,11 +485,12 @@ export function ExpenseRequests({ role }: { role: "REQUESTER" | "REVIEWER" }) {
 }
 
 function StatusSummary({ refresh }: { refresh: number }) {
-  const [summary, setSummary] = useState<{ counts: Record<string, number>; total: number } | null>(null);
+  const [summary, setSummary] = useState<{ counts: Record<string, number>; total: number; approvedAmountByCategory: Record<keyof typeof categoryLabels, number> } | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     setError(false);
+    setSummary(null);
     void fetch(`${endpoint}/summary`, { signal: controller.signal }).then(async response => {
       if (!response.ok) throw new Error("Could not load summary.");
       const data = await response.json();
@@ -483,6 +502,10 @@ function StatusSummary({ refresh }: { refresh: number }) {
     {error ? <p role="alert">Could not load status summary.</p> : summary ? <>
       <dl>{Object.entries(summary.counts).map(([status, count]) => <div key={status}><dt>{status}</dt><dd data-testid={`summary-${status}`}>{count}</dd></div>)}</dl>
       <p>Total requests: <span data-testid="summary-total">{summary.total}</span></p>
+      <h4>Approved amounts by category</h4>
+      <dl>{Object.entries(summary.approvedAmountByCategory).map(([category, amount]) => <div key={category}>
+        <dt>{categoryLabels[category as keyof typeof categoryLabels]}</dt><dd data-testid={`approved-${category}`}>{amount.toLocaleString("en-US")} baht</dd>
+      </div>)}</dl>
     </> : <p role="status" className="loading">Loading status summary…</p>}
   </section>;
 }

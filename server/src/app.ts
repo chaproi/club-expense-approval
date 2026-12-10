@@ -8,19 +8,25 @@ export type AppOptions = {
   database: PrismaClient;
   appOrigin: string;
   defaultReviewerEmail?: string;
+  finalReviewerEmail?: string;
+  maintenanceMode?: boolean;
   webRoot?: string;
 };
 
 export function createApp(options: AppOptions) {
   const app = express();
   app.disable("x-powered-by");
+  if (options.maintenanceMode) {
+    app.use((_request, response) => response.status(503).set({ "Retry-After": "60", "Cache-Control": "no-store" }).json({ error: { code: "MAINTENANCE", message: "The system is being upgraded. Please try again shortly." } }));
+    return app;
+  }
   app.use("/api", (_request, response, next) => {
     response.set("Cache-Control", "no-store");
     next();
   });
   app.use("/api", express.json({ limit: "16kb" }), cookieParser());
   app.use("/api/auth", createAuthRouter(options.database, options.appOrigin));
-  app.use("/api/expense-requests", createExpenseRouter(options.database, options.appOrigin, options.defaultReviewerEmail));
+  app.use("/api/expense-requests", createExpenseRouter(options.database, options.appOrigin, options.defaultReviewerEmail, options.finalReviewerEmail));
   app.use("/api", (_request, response) => {
     response.status(404).json({ error: { code: "NOT_FOUND", message: "Endpoint not found." } });
   });

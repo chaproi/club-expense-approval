@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { PrismaClient } from "@prisma/client";
 import { createApp } from "./app.js";
+import { assertNoLegacyOpenRequests } from "./upgrade-reviewers.js";
 
 const origin = process.env.APP_ORIGIN;
 if (!process.env.DATABASE_URL || !origin) {
@@ -14,12 +15,16 @@ if (!/^https?:\/\//.test(appOrigin) || appOrigin !== origin) {
 
 const database = new PrismaClient();
 await database.$connect();
+const maintenanceMode = process.env.MAINTENANCE_MODE === "true";
+if (!maintenanceMode) await assertNoLegacyOpenRequests(database);
 
 const port = Number(process.env.PORT ?? "3000");
 const app = createApp({
   database,
   appOrigin,
+  maintenanceMode,
   defaultReviewerEmail: process.env.DEFAULT_REVIEWER_EMAIL,
+  finalReviewerEmail: process.env.FINAL_REVIEWER_EMAIL,
   webRoot: resolve("dist/client"),
 });
 const server = app.listen(port, () => console.log(`API listening on port ${port}`));
