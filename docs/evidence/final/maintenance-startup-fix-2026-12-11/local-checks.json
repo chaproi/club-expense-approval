@@ -1,0 +1,42 @@
+{
+  "database_environment_removed": true,
+  "real_database_commands_run": false,
+  "checks": [
+    {
+      "name": "startup-green",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "server/test/startup.test.ts"
+      ],
+      "started_at_utc": "2026-12-11T08:48:37.532424+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "related-tests",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "server/test/canonical-origin.test.ts",
+        "server/test/expense-input.test.ts",
+        "server/test/expense-decision.test.ts"
+      ],
+      "started_at_utc": "2026-12-11T08:48:44.356842+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "started_at_utc": "2026-12-11T08:48:45.066671+00:00",
+      "exit_code": 0
+    }
+  ]
+}

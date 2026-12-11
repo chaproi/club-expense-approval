@@ -1,0 +1,345 @@
+{
+  "observed_at_utc": "2026-12-11T08:50:04.808495+00:00",
+  "incident_window_utc": [
+    "2026-12-11T07:30:00Z",
+    "2026-12-11T07:34:00Z"
+  ],
+  "failed_release_sha": "62492d4f470bcd06354c05b8c3792a0a4cf7f41b",
+  "cloud_mutations": false,
+  "secret_payloads_read": false,
+  "old_revision": {
+    "name": "s981b09c9-00009-fwv",
+    "config": {
+      "runtime_service_account": "s981b09c9-runner@cpe-se-course-2026.iam.gserviceaccount.com",
+      "cloud_sql_attachment": "cpe-se-course-2026:asia-southeast1:s981b09c9-pg",
+      "vpc_connector": null,
+      "vpc_egress": null,
+      "network_interfaces": null,
+      "volumes": [],
+      "containers": [
+        {
+          "image": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s981b09c9/s981b09c9@sha256:39b2f58b6f6f715446632240edd407a4b54e87865dc2eb961f7840e3a2572544",
+          "secret_references": [
+            {
+              "env": "DATABASE_URL",
+              "reference": {
+                "key": "latest",
+                "name": "s981b09c9-database-url"
+              }
+            },
+            {
+              "env": "ADMIN_PASSWORD",
+              "reference": {
+                "key": "latest",
+                "name": "s981b09c9-admin-password"
+              }
+            }
+          ],
+          "maintenance_mode": "absent-or-unrecognized",
+          "ports": [
+            {
+              "containerPort": 8080,
+              "name": "http1"
+            }
+          ],
+          "startup_probe": {
+            "failureThreshold": 1,
+            "periodSeconds": 240,
+            "tcpSocket": {
+              "port": 8080
+            },
+            "timeoutSeconds": 240
+          },
+          "liveness_probe": null
+        }
+      ]
+    },
+    "condition_summary": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "reason": null
+      },
+      {
+        "type": "Active",
+        "status": "True",
+        "reason": null
+      },
+      {
+        "type": "ContainerHealthy",
+        "status": "True",
+        "reason": null
+      },
+      {
+        "type": "ContainerReady",
+        "status": "True",
+        "reason": null
+      },
+      {
+        "type": "ResourcesAvailable",
+        "status": "True",
+        "reason": null
+      }
+    ]
+  },
+  "failed_revision": {
+    "name": "s981b09c9-00010-72k",
+    "config": {
+      "runtime_service_account": "s981b09c9-runner@cpe-se-course-2026.iam.gserviceaccount.com",
+      "cloud_sql_attachment": "cpe-se-course-2026:asia-southeast1:s981b09c9-pg",
+      "vpc_connector": null,
+      "vpc_egress": null,
+      "network_interfaces": null,
+      "volumes": [],
+      "containers": [
+        {
+          "image": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s981b09c9/s981b09c9@sha256:66436330b861b12464bd486ade22f1addd92b5af74ae21dc97c5f4ba8b0edc3d",
+          "secret_references": [
+            {
+              "env": "DATABASE_URL",
+              "reference": {
+                "key": "latest",
+                "name": "s981b09c9-database-url"
+              }
+            },
+            {
+              "env": "ADMIN_PASSWORD",
+              "reference": {
+                "key": "latest",
+                "name": "s981b09c9-admin-password"
+              }
+            }
+          ],
+          "maintenance_mode": "true",
+          "ports": [
+            {
+              "containerPort": 8080,
+              "name": "http1"
+            }
+          ],
+          "startup_probe": {
+            "failureThreshold": 1,
+            "periodSeconds": 240,
+            "tcpSocket": {
+              "port": 8080
+            },
+            "timeoutSeconds": 240
+          },
+          "liveness_probe": null
+        }
+      ]
+    },
+    "condition_summary": [
+      {
+        "type": "Ready",
+        "status": "False",
+        "reason": "HealthCheckContainerError"
+      },
+      {
+        "type": "Active",
+        "status": "False",
+        "reason": null
+      },
+      {
+        "type": "ContainerHealthy",
+        "status": "False",
+        "reason": "HealthCheckContainerError"
+      },
+      {
+        "type": "ContainerReady",
+        "status": "True",
+        "reason": null
+      },
+      {
+        "type": "ResourcesAvailable",
+        "status": "True",
+        "reason": null
+      }
+    ]
+  },
+  "job": {
+    "name": "s981b09c9-migrate",
+    "config": {
+      "runtime_service_account": "s981b09c9-runner@cpe-se-course-2026.iam.gserviceaccount.com",
+      "cloud_sql_attachment": "cpe-se-course-2026:asia-southeast1:s981b09c9-pg",
+      "vpc_connector": null,
+      "vpc_egress": null,
+      "network_interfaces": null,
+      "volumes": [],
+      "containers": [
+        {
+          "image": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s981b09c9/s981b09c9:c259afe45eb49311c1f7bb9e166c4443041b9b82",
+          "secret_references": [
+            {
+              "env": "DATABASE_URL",
+              "reference": {
+                "key": "latest",
+                "name": "s981b09c9-database-url"
+              }
+            },
+            {
+              "env": "ADMIN_PASSWORD",
+              "reference": {
+                "key": "latest",
+                "name": "s981b09c9-admin-password"
+              }
+            }
+          ],
+          "maintenance_mode": "absent-or-unrecognized",
+          "ports": [],
+          "startup_probe": null,
+          "liveness_probe": null
+        }
+      ]
+    },
+    "condition_summary": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "reason": null
+      }
+    ],
+    "latest_execution": {
+      "completionStatus": "EXECUTION_SUCCEEDED",
+      "completionTimestamp": "2026-12-10T21:48:04.431551Z",
+      "creationTimestamp": "2026-12-10T21:47:52.634468Z",
+      "name": "s981b09c9-migrate-pmpkw"
+    }
+  },
+  "instance": {
+    "name": "s981b09c9-pg",
+    "state": "STOPPED",
+    "region": "asia-southeast1",
+    "connection_name": "cpe-se-course-2026:asia-southeast1:s981b09c9-pg",
+    "database_version": "POSTGRES_16",
+    "activation_policy": "NEVER",
+    "ip_types": [
+      "PRIMARY",
+      "OUTGOING"
+    ],
+    "ipv4_enabled": true,
+    "private_network_configured": false,
+    "ssl_mode": "ALLOW_UNENCRYPTED_AND_ENCRYPTED"
+  },
+  "instance_operations_in_window": {
+    "read_ok": true,
+    "operations": []
+  },
+  "logging_view_definition": {
+    "read_ok": false,
+    "permission_denied": true,
+    "detail": "Raw CLI error suppressed"
+  },
+  "sql_logs_project": {
+    "read_ok": true,
+    "entry_count": 0,
+    "classifiers_only": [],
+    "raw_messages_saved": false,
+    "selected_response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "sql_logs_view": {
+    "read_ok": true,
+    "entry_count": 0,
+    "classifiers_only": [],
+    "raw_messages_saved": false,
+    "selected_response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "revision_logs": {
+    "read_ok": true,
+    "entry_count": 24,
+    "classifiers_only": [
+      {
+        "timestamp": "2026-12-11T07:32:27.012380Z",
+        "severity": null,
+        "classifiers": [
+          "PRISMA_INITIALIZATION_ERROR"
+        ]
+      },
+      {
+        "timestamp": "2026-12-11T07:32:27.012385Z",
+        "severity": null,
+        "classifiers": [
+          "P1001"
+        ]
+      },
+      {
+        "timestamp": "2026-12-11T07:32:27.514900Z",
+        "severity": "ERROR",
+        "classifiers": [
+          "STARTUP_PROBE_FAILED"
+        ]
+      }
+    ],
+    "raw_messages_saved": false,
+    "selected_response_sha256": "13ffc333e0d33dbeaf96129098106e537fa0ae9cbb15d0040b86c977fde29d18"
+  },
+  "service": {
+    "latest_created_revision": "s981b09c9-00010-72k",
+    "latest_ready_revision": "s981b09c9-00009-fwv",
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100,
+        "revisionName": "s981b09c9-00009-fwv"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "False",
+        "reason": "HealthCheckContainerError"
+      },
+      {
+        "type": "ConfigurationsReady",
+        "status": "False",
+        "reason": "HealthCheckContainerError"
+      },
+      {
+        "type": "RoutesReady",
+        "status": "False",
+        "reason": "HealthCheckContainerError"
+      }
+    ]
+  },
+  "read_only_http": [
+    {
+      "path": "/",
+      "status": 503,
+      "headers": {
+        "Content-Type": "text/html",
+        "Retry-After": null,
+        "Cache-Control": null
+      },
+      "body_sha256": "f6fc3c777e463ecb2820493f3e7ee6242ab9700be016014b07b25ea56901f51d",
+      "body_bytes": 19,
+      "body_safe_literal": "Service Unavailable",
+      "is_app_maintenance": false
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 503,
+      "headers": {
+        "Content-Type": "text/html",
+        "Retry-After": null,
+        "Cache-Control": null
+      },
+      "body_sha256": "f6fc3c777e463ecb2820493f3e7ee6242ab9700be016014b07b25ea56901f51d",
+      "body_bytes": 19,
+      "body_safe_literal": "Service Unavailable",
+      "is_app_maintenance": false
+    },
+    {
+      "path": "/api/expense-requests",
+      "status": 503,
+      "headers": {
+        "Content-Type": "text/html",
+        "Retry-After": null,
+        "Cache-Control": null
+      },
+      "body_sha256": "f6fc3c777e463ecb2820493f3e7ee6242ab9700be016014b07b25ea56901f51d",
+      "body_bytes": 19,
+      "body_safe_literal": "Service Unavailable",
+      "is_app_maintenance": false
+    }
+  ]
+}
