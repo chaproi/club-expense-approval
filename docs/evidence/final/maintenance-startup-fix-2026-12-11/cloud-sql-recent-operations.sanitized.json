@@ -1,0 +1,66 @@
+{
+  "status": "READ COMPLETED",
+  "operations": [
+    {
+      "endTime": "2026-12-10T23:01:26.649Z",
+      "operationType": "UPDATE",
+      "startTime": "2026-12-10T23:00:44.310Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-10T20:54:57.090Z",
+      "operationType": "UPDATE",
+      "startTime": "2026-12-10T20:45:01.574Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-05T10:13:19.732Z",
+      "operationType": "UPDATE",
+      "startTime": "2026-12-05T10:12:37.327Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-05T09:56:54.165Z",
+      "operationType": "UPDATE",
+      "startTime": "2026-12-05T09:46:03.180Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-05T09:44:22.691Z",
+      "operationType": "UPDATE",
+      "startTime": "2026-12-05T09:42:46.933Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-05T09:40:54.831Z",
+      "operationType": "UPDATE",
+      "startTime": "2026-12-05T09:35:40.319Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-04T11:41:20.610Z",
+      "operationType": "UPDATE",
+      "startTime": "2026-12-04T11:38:43.426Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-04T04:48:31.119Z",
+      "operationType": "BACKUP_VOLUME",
+      "startTime": "2026-12-04T04:47:09.979Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-03T04:47:43.453Z",
+      "operationType": "BACKUP_VOLUME",
+      "startTime": "2026-12-03T04:46:52.768Z",
+      "status": "DONE"
+    },
+    {
+      "endTime": "2026-12-02T04:25:56.041Z",
+      "operationType": "BACKUP_VOLUME",
+      "startTime": "2026-12-02T04:24:34.796Z",
+      "status": "DONE"
+    }
+  ],
+  "limitation": "Operation type/timing does not establish activationPolicy change content or actor."
+}

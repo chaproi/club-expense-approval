@@ -1,0 +1,62 @@
+{
+  "release_sha": "62492d4f470bcd06354c05b8c3792a0a4cf7f41b",
+  "existing_run_id": 48736549415,
+  "existing_run_attempt": 1,
+  "observed_at_bangkok": "2026-12-11T14:38:01.995286+07:00",
+  "run_completed_at_bangkok": "2026-12-11T14:32:33+07:00",
+  "overall": "FAIL",
+  "checks": {
+    "independent_exact_head_approval": "PASS",
+    "run_release_sha_match": "PASS",
+    "ci_unit_api_sql": "PASS",
+    "ci_chromium": "PASS",
+    "ci_build_docker": "PASS",
+    "release_build_push": "PASS (original workflow step)",
+    "maintenance_revision": "FAIL",
+    "migration_backfill": "NOT EXECUTED (skipped); result NOT VERIFIED",
+    "final_normal_deploy": "NOT EXECUTED (skipped)",
+    "public_readonly_http_availability": "FAIL (503)",
+    "maintenance_active_or_off": "NOT VERIFIED: desired true on failed revision; actual application maintenance response not observed",
+    "final_uat": "NOT RUN",
+    "persistence_after_restart_redeploy": "NOT VERIFIED"
+  },
+  "failure_step": "Pause application access during the schema upgrade",
+  "failed_revision": "s981b09c9-00010-72k",
+  "failed_revision_image_digest": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s981b09c9/s981b09c9@sha256:66436330b861b12464bd486ade22f1addd92b5af74ae21dc97c5f4ba8b0edc3d",
+  "confirmed_runtime_error_class": [
+    "PrismaClientInitializationError",
+    "P1001",
+    "HealthCheckContainerError"
+  ],
+  "root_cause_limit": "Database connectivity failure is evidenced. Underlying network/socket/secret/config cause has not been determined or repaired; generic PORT8080 timeout is not proof of incorrect port configuration.",
+  "service_observed_at_bangkok": "2026-12-11T14:35:13.820914+07:00",
+  "reported_traffic": [
+    {
+      "latestRevision": true,
+      "percent": 100,
+      "revisionName": "s981b09c9-00009-fwv"
+    }
+  ],
+  "current_public_http": [
+    {
+      "path": "/",
+      "http_status": 503,
+      "retry_after": null,
+      "content_type": "text/html",
+      "response_bytes": 19
+    },
+    {
+      "path": "/api/auth/me",
+      "http_status": 503,
+      "retry_after": null,
+      "content_type": "text/html",
+      "response_bytes": 19
+    }
+  ],
+  "migration_job_latest_execution": "s981b09c9-migrate-pmpkw (earlier read-only preflight, not a release migration)",
+  "observer_actions": "GitHub/Cloud read-only APIs and unauthenticated GET only; no dispatch/rerun/job execute/update/restart/redeploy or live SQL",
+  "committed": false,
+  "pushed": false,
+  "final_acceptance_claimed": false,
+  "recovery_requires_separate_review_and_authorization": true
+}

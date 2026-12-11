@@ -5,13 +5,12 @@ import { createAuthRouter } from "./auth.js";
 import { createExpenseRouter } from "./expense-requests.js";
 
 export type AppOptions = {
-  database: PrismaClient;
   appOrigin: string;
   defaultReviewerEmail?: string;
   finalReviewerEmail?: string;
   maintenanceMode?: boolean;
   webRoot?: string;
-};
+} & ({ database: PrismaClient } | { maintenanceMode: true; database?: never });
 
 export function createApp(options: AppOptions) {
   const app = express();

@@ -1,0 +1,41 @@
+{
+  "base_sha": "62492d4f470bcd06354c05b8c3792a0a4cf7f41b",
+  "main_extra_commits_at_branch_creation": 0,
+  "test_contract": "STARTUP-MAINT/STARTUP-NORMAL: real child entrypoint; maintenance0 DB TCP attempts, normal fail-closed; no real database operations",
+  "original_failure_manifest_verified": true,
+  "original_failure_files_verified": 7,
+  "original_manifest_sha256": "08012bbe865d82597503ec0cf4b9ba697764344760477b2302f4b02a58c92002",
+  "selected_original_receipts": [
+    {
+      "source_filename": "verdict.json",
+      "source_sha256": "16d4f2bef590721292f012e3d2622856d6c6c402f79badbc9532d7ae205df9d5",
+      "published_filename": "original-verdict.json",
+      "published_sha256": "16d4f2bef590721292f012e3d2622856d6c6c402f79badbc9532d7ae205df9d5",
+      "transformation": "Byte-identical selected local derived/sanitized receipt; not a raw provider export."
+    },
+    {
+      "source_filename": "deploy-failure-proof.json",
+      "source_sha256": "755dbde13c112db1c7f9e992562def17854336fa9cbcf1757d55ddd2e30e64fd",
+      "published_filename": "original-deploy-failure-proof.json",
+      "published_sha256": "755dbde13c112db1c7f9e992562def17854336fa9cbcf1757d55ddd2e30e64fd",
+      "transformation": "Byte-identical selected local derived/sanitized receipt; not a raw provider export."
+    },
+    {
+      "source_filename": "failed-revision-diagnostics.sanitized.json",
+      "source_sha256": "7c9b78e514de63203f5a3450db9b9d2bad6c69dd761108490fb45678c8caa0f0",
+      "published_filename": "original-failed-revision-diagnostics.sanitized.json",
+      "published_sha256": "7c9b78e514de63203f5a3450db9b9d2bad6c69dd761108490fb45678c8caa0f0",
+      "transformation": "Byte-identical selected local derived/sanitized receipt; not a raw provider export."
+    }
+  ],
+  "tested_source_sha256": {
+    "server/src/index.ts": "56dd0d748611e5f9db463ac92f574b59bb594fc49f035a7cab255fc71d729f2e",
+    "server/src/app.ts": "0a6260f07bd5feb56ea2647149cd1d065d72f8d2183712152ca436e448b265e7",
+    "server/test/startup.test.ts": "c1c7f93d4427a2aed4ebdcf60b4e0f78ab274da407f28edd4d764ef96437c468"
+  },
+  "red_production_source": "unchanged main62492d4 (2 maintenance failures,1 normal-pass)",
+  "red_test_assertions_unchanged_for_green": true,
+  "local_database_or_cloud_mutations": false,
+  "local_shutdown_scope": "Windows TerminateProcess only; hosted Linux CI must prove catchable SIGTERM exit0",
+  "ci_scope": "Normal PostgreSQL/browser/Docker checks await hosted PR run; local negative startup uses synthetic TCP peer, no PostgreSQL."
+}
