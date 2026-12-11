@@ -1,3 +1,5 @@
+> Historical PR #53 description draft. Current status (11December2026): PR #53 is independently approved, hosted CI passed, and merged into staging75af27f. Pending wording below records the original handoff, not current status. See [verification ledger](../evidence/final/verification.md) for updated gates.
+
 Complete two-stage approval, status filters and approved-category totals
 
 Refs #38, #37. Target: staging/sprint-3 (refreshed to accepted main c259afe).

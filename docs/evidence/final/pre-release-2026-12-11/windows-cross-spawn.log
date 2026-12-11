@@ -1,0 +1,4 @@
+PASS absolute path containing spaces: 7 literal arguments, no injected command, correct batch directory
+PASS PATH lookup and batch own-directory expansion: 7 literal arguments, no injected command, correct batch directory
+PASS quoted command name: 7 literal arguments, no injected command, correct batch directory
+3/3 controlled Windows cross-spawn smoke cases passed. No DB or network used.

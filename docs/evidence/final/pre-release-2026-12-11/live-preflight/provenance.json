@@ -1,0 +1,116 @@
+{
+  "source_manifest_file": "source-manifest.sha256.json",
+  "source_manifest_sha256": "5fb794c367f9fc63f3ac5a06944096d1be1c98d66b8f4456fc3f09a41d547bda",
+  "source_manifest_verified_file_count": 18,
+  "source_manifest_verified_before_publication": true,
+  "publication_scope": "One historical execution; no job, database or app suite rerun during publication. Artifacts are local derived receipts, not provider-signed raw exports.",
+  "files": [
+    {
+      "source_file": "preflight-markers.json",
+      "source_sha256": "0ca889125950e5f3ec7bba54b1e3c2782499c75b0b899a29dc235082365d052e",
+      "published_file": "preflight-markers.json",
+      "published_sha256": "0ca889125950e5f3ec7bba54b1e3c2782499c75b0b899a29dc235082365d052e",
+      "transformation": "Byte-identical copy of the locally retained derived receipt/source; no additional sanitization. These source JSONs were already selected/processed, not raw Cloud exports.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "execution-evidence.json",
+      "source_sha256": "55510ea2c7c353598754b2ba2d7e5af05ed6e9e32f90f476a472308fc31ae50f",
+      "published_file": "execution-evidence.json",
+      "published_sha256": "55510ea2c7c353598754b2ba2d7e5af05ed6e9e32f90f476a472308fc31ae50f",
+      "transformation": "Byte-identical copy of the locally retained derived receipt/source; no additional sanitization. These source JSONs were already selected/processed, not raw Cloud exports.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "image-index.json",
+      "source_sha256": "a9a9b07672b955cdd6c49301c22fe881e5c062d6f09f39ea6e9bc53a471b1128",
+      "published_file": "image-index.json",
+      "published_sha256": "a9a9b07672b955cdd6c49301c22fe881e5c062d6f09f39ea6e9bc53a471b1128",
+      "transformation": "Byte-identical copy of the locally retained derived receipt/source; no additional sanitization. These source JSONs were already selected/processed, not raw Cloud exports.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "runner.cjs",
+      "source_sha256": "67997120282976c72e6b048225f58470d7c4bd5be67060e31c4126f71164fe18",
+      "published_file": "runner.cjs",
+      "published_sha256": "67997120282976c72e6b048225f58470d7c4bd5be67060e31c4126f71164fe18",
+      "transformation": "Byte-identical copy of the locally retained derived receipt/source; no additional sanitization. These source JSONs were already selected/processed, not raw Cloud exports.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "queries.json",
+      "source_sha256": "9897d7d44f6064e19c3faccd558f10c74ec2a12dd38b149ef73edefbda0928df",
+      "published_file": "queries.json",
+      "published_sha256": "9897d7d44f6064e19c3faccd558f10c74ec2a12dd38b149ef73edefbda0928df",
+      "transformation": "Byte-identical copy of the locally retained derived receipt/source; no additional sanitization. These source JSONs were already selected/processed, not raw Cloud exports.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "verdict.json",
+      "source_sha256": "0a14392cc792035d0ebff29b0fc2fa311c7dd3b629c3cdf81959a9a22df8944c",
+      "published_file": "verdict.json",
+      "published_sha256": "0a14392cc792035d0ebff29b0fc2fa311c7dd3b629c3cdf81959a9a22df8944c",
+      "transformation": "Byte-identical copy of the locally retained derived receipt/source; no additional sanitization. These source JSONs were already selected/processed, not raw Cloud exports.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "sha256.json",
+      "source_sha256": "5fb794c367f9fc63f3ac5a06944096d1be1c98d66b8f4456fc3f09a41d547bda",
+      "published_file": "source-manifest.sha256.json",
+      "published_sha256": "5fb794c367f9fc63f3ac5a06944096d1be1c98d66b8f4456fc3f09a41d547bda",
+      "transformation": "Byte-identical source manifest covering all 18 original files; files not selected for publication remain local.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "immediate-before.json",
+      "source_sha256": "24433be5362f728d1dd9a2cb2400ae8bb7ecdb298f50650a0b9f7facc04eda6f",
+      "published_file": "job-before.sanitized.json",
+      "published_sha256": "1d0e8d4d8ad3a911ec59eb03db8da7be5af69830717658307914683e39f2e93c",
+      "transformation": "Removed account/email and duplicated service/serving-revision metadata. Kept pre-existing redacted job spec, full-config fingerprints, Cloud SQL identity and status counters.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "after.json",
+      "source_sha256": "b8d7a8df69a195b8a276355faff6ad4a501639f03129f433d06ff35a5cca1fc1",
+      "published_file": "job-after.sanitized.json",
+      "published_sha256": "6ad92fe3eccdcc6e90fc235a54263db04ad0de33c4451695ca0e75cbca6abea5",
+      "transformation": "Removed account/email and duplicated service/serving-revision metadata. Kept pre-existing redacted job spec, full-config fingerprints, Cloud SQL identity and status counters.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "cli-execution-receipt.json",
+      "source_sha256": "ae4020184dd6447e69b4e9ab506fb31f3e74e05682cdc5fec94b3450f2706820",
+      "published_file": "cli-execution-receipt.sanitized.json",
+      "published_sha256": "6775350252cb1b4dcbbc314697bcc27dc7a3f41d46294c8f6d85c39a1b28bfd3",
+      "transformation": "Removed local_argv containing workstation/install paths; added transport description. Execution ID, times and counters unchanged.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "payload-verification.json",
+      "source_sha256": "b82c12f24ed146b2248238e4547ce2d2c5f97e24aef5d97cf9dfee06da5e833e",
+      "published_file": "payload-verification.sanitized.json",
+      "published_sha256": "1c302b468cd44d5784123f87ad3edb96b099700e175dbcb2a7959e7cac267afe",
+      "transformation": "Omitted duplicated long encoded args; retained payload hash and added exact args hash from execution evidence and descriptive shape. Original executed runner bytes separately published.",
+      "is_raw_cloud_export": false
+    },
+    {
+      "source_file": "execution-create-attempt.json",
+      "source_sha256": "8485682f5abb225c83faeafb594a177e022fcb71de48aafd7e98adcc295338c6",
+      "published_file": "execution-create-attempt.sanitized.json",
+      "published_sha256": "7504e0041234a7a19148c5a650287b6fa3ef3a5bbb210283aa65463315d2825d",
+      "transformation": "Replaced full duplicate encoded request with selected target/override summary and exact args hash; no values changed in retained timing/retry/guard fields.",
+      "is_raw_cloud_export": false
+    }
+  ],
+  "omitted_source_files": [
+    "README.md",
+    "before.json",
+    "execute-flags.json",
+    "gcloud-no-retry.py",
+    "installed-execute-help.txt",
+    "validated-cli-request.json",
+    "verify-runner.cjs"
+  ],
+  "count_representation": "PostgreSQL bigint -> decimal JSON strings, never Number conversion",
+  "source_receipt_consistency_checks": "PASS: target/socket, exact payload decoded from request, runner hash, SQL distinct IDs predicate, reviewer roles,13/0, schema/query success, read-only/isolation/rollback, execution args/image, attempts/counters, before/after config fingerprints, OCI index/platform linkage"
+}

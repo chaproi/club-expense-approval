@@ -1,0 +1,26 @@
+{
+  "at_utc": "2026-12-10T21:47:52.364779+00:00",
+  "method": "run.namespaces.jobs.run",
+  "payload_sha256": "67997120282976c72e6b048225f58470d7c4bd5be67060e31c4126f71164fe18",
+  "api_retries": 0,
+  "httplib2_retries": 0,
+  "sdk_version": "595.0.0",
+  "one_create_guard": true,
+  "windows_transport": "bundled python array + JSON flags-file; no cmd/PowerShell shell",
+  "request_summary": {
+    "name": "namespaces/cpe-se-course-2026/jobs/s981b09c9-migrate",
+    "taskCount": 1,
+    "timeoutSeconds": 120,
+    "containerCommand": [
+      "sh"
+    ],
+    "args_shape": [
+      "-c",
+      "<Node bootstrap containing base64 of runner.cjs>"
+    ],
+    "args_sha256": "bd686af1077607b3096a6d2b65ff9f9ac6909603d5c46b0a7949866f1ac45780",
+    "env_override": false,
+    "image_override": false,
+    "job_update": false
+  }
+}

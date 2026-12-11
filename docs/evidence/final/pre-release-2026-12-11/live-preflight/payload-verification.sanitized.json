@@ -1,0 +1,19 @@
+{
+  "payload_sha256": "67997120282976c72e6b048225f58470d7c4bd5be67060e31c4126f71164fe18",
+  "payload_bytes": 11341,
+  "base64_roundtrip_matches": true,
+  "shell_argv_matches": true,
+  "execution_container_command": [
+    "sh"
+  ],
+  "no_default_migration_args": true,
+  "sql_queries_sha256": "9897d7d44f6064e19c3faccd558f10c74ec2a12dd38b149ef73edefbda0928df",
+  "local_fixtures": "5 PASS (mock Prisma, no DB)",
+  "real_shell_payload_decode_test": "PASS via bash stdin -> sh -c exact argv; payload hash matched; stopped before Prisma/DB",
+  "preserved_harness_issue": "Windows Python subprocess -> Git Bash -c long payload produced unmatched quote. Live transport instead uses SDK Python directly with JSON flags-file array; no shell receives the payload on Windows.",
+  "execution_args_sha256": "bd686af1077607b3096a6d2b65ff9f9ac6909603d5c46b0a7949866f1ac45780",
+  "args_shape": [
+    "-c",
+    "<Node bootstrap containing base64 of runner.cjs>"
+  ]
+}
