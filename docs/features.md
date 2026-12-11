@@ -1,4 +1,25 @@
-# Feature inventory — current review candidate
+# Feature inventory - Final review candidate
+
+10 December 2026. Production/main baseline remains c259afe (PR52). The Final source implementation is 2efbda8. Independent review, staging/main integration, final deployment and independent UAT are pending. The previous checkpoint is retained below as history; its Pending/Planned labels do not override this candidate table.
+
+| Feature | Sprint | Candidate behavior | Verification | Acceptance |
+|---|---|---|---|---|
+| F-01 authentication | 1 | Existing sessions, live role, logout and Origin guards retained | auth/canonical-origin and complete regression | Earlier main release; Final review pending |
+| F-02 submit/read | 1 | Category limits retained; new requests have two validated assigned reviewers | expense-requests/category-limits/final-workflows | Final review pending |
+| F-03 decisions | 1 | Current-stage decisions require loaded revision; final-only approval | expense-requests and final-workflows | Final review pending |
+| F-04 return | 2 | Either current review stage can return with reason/history | return-resubmit-summary and final-workflows, browser | Final review pending |
+| F-05 edit/resubmit | 2 | Owner-only RETURNED Save; resubmit resets stage1; conflict drafts/BF-01 retained | full inherited API/browser plus stage2-return journey | Final review pending |
+| F-06 full summary | 3 | Five status counts and final-approved whole-baht totals per category, scoped to either assignment without duplication | T-F06-01–06, final-workflows API/browser | Implemented; local verification ledger; review pending |
+| F-07 two-stage | 3 | Distinct reviewers; initial -> pending final -> final approval; rejection/return, stale/parallel guards and populated legacy upgrade | T-F07-01–08, SQL invariants, migration/startup/maintenance tests | Implemented; local verification ledger; review pending |
+| F-08 filters | 3 | All/each status in owner and both-reviewer DB scope; strict invalid query handling; loading/error/empty/retry | T-F08-01–05, API/browser | Implemented; local verification ledger; review pending |
+
+Actual counts/results, source identity and remaining acceptance work: [Final verification ledger](evidence/final/verification.md). No requirement is removed. Earlier UAT is historical evidence; final affected journeys need independent acceptance.
+
+---
+
+## Historical Deliverable2/Lab7 checkpoints (unchanged below)
+
+### Original checkpoint inventory
 
 **Current Lab7 candidate,27 November 2026:** F-02 creation and F-05 owner RETURNED Save now implement paired ceilings ACTIVITY150000/EQUIPMENT120000/TRAVEL100000, integer minimum1, with retained category-switch values, linked range feedback and unchanged draft reconciliation. [Lab7 local GREEN evidence](labs/lab-07/green-verification-2026-11-27.md) records184/184 unit/API and23/23 browser, build/Docker and fresh/populated/image verification. Independent code review, integration and new-policy deployment remain Pending; F-06 totals,F-07,F-08 remain Planned. Historical D2 checkpoint rows below retain their original source/result attribution.
 

@@ -1,0 +1,81 @@
+{
+  "node": "v24.14.0",
+  "npm": "11.9.0",
+  "database_urls_removed": true,
+  "database_commands_run": false,
+  "checks": [
+    {
+      "check": "ci-install",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--registry=https://registry.npmjs.org",
+        "--cache=.readiness-tmp/npm-cache"
+      ],
+      "started_at_utc": "2026-12-10T19:32:26.750817+00:00",
+      "completed_at_utc": "2026-12-10T19:32:36.773344+00:00",
+      "exit_code": 0
+    },
+    {
+      "check": "prisma-generate",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "postinstall"
+      ],
+      "started_at_utc": "2026-12-10T19:32:36.773380+00:00",
+      "completed_at_utc": "2026-12-10T19:32:39.883364+00:00",
+      "exit_code": 0
+    },
+    {
+      "check": "build",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "started_at_utc": "2026-12-10T19:32:39.883409+00:00",
+      "completed_at_utc": "2026-12-10T19:32:46.933616+00:00",
+      "exit_code": 0
+    },
+    {
+      "check": "pure-tests",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "server/test/expense-input.test.ts",
+        "server/test/expense-decision.test.ts",
+        "server/test/canonical-origin.test.ts"
+      ],
+      "started_at_utc": "2026-12-10T19:32:46.933648+00:00",
+      "completed_at_utc": "2026-12-10T19:32:47.669476+00:00",
+      "exit_code": 0
+    },
+    {
+      "check": "windows-cross-spawn",
+      "command": [
+        "node",
+        "docs\\evidence\\final\\pre-release-2026-12-11\\windows-cross-spawn-smoke.cjs"
+      ],
+      "started_at_utc": "2026-12-10T19:32:47.669514+00:00",
+      "completed_at_utc": "2026-12-10T19:32:47.898694+00:00",
+      "exit_code": 1
+    },
+    {
+      "check": "windows-cross-spawn-corrected",
+      "command": [
+        "node",
+        "docs\\evidence\\final\\pre-release-2026-12-11\\windows-cross-spawn-smoke.cjs"
+      ],
+      "started_at_utc": "2026-12-10T19:33:25.281901+00:00",
+      "completed_at_utc": "2026-12-10T19:33:25.858415+00:00",
+      "exit_code": 0,
+      "correction": "cross-spawn 7 returns null, not undefined, when no error; argument/status/path assertions unchanged"
+    }
+  ]
+}

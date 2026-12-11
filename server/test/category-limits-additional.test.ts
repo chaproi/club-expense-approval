@@ -21,8 +21,8 @@ async function sqlProbe(id: string, category: Category, amount: number, mode: "i
     let rows: number | null = null; let code: string | undefined;
     try {
       if (mode === "insert") {
-        rows = await tx.$executeRaw`INSERT INTO "ExpenseRequest" ("id","requesterId","assignedReviewerId","title","category","amountBaht","status","revision","createdAt","updatedAt")
-          SELECT ${randomUUID()},"requesterId","assignedReviewerId","title",${category}::"ExpenseCategory",${amount},"status","revision","createdAt","updatedAt"
+        rows = await tx.$executeRaw`INSERT INTO "ExpenseRequest" ("id","requesterId","assignedReviewerId","finalReviewerId","currentStage","title","category","amountBaht","status","revision","createdAt","updatedAt")
+          SELECT ${randomUUID()},"requesterId","assignedReviewerId","finalReviewerId","currentStage","title",${category}::"ExpenseCategory",${amount},"status","revision","createdAt","updatedAt"
           FROM "ExpenseRequest" WHERE "id"=${id}`;
       } else if (mode === "amount") {
         rows = await tx.$executeRaw`UPDATE "ExpenseRequest" SET "amountBaht"=${amount} WHERE "id"=${id}`;
@@ -74,6 +74,7 @@ for (const [category, amountBaht] of [["ACTIVITY", 150000], ["EQUIPMENT", 120000
       const terminal = await h.create(fields);
       if (status !== "SUBMITTED") assert.equal((await h.req("reviewer", "/" + terminal.id + "/decision", "POST",
         { decision: status, ...(status === "REJECTED" ? { reason: "Synthetic rejection" } : {}), expectedRevision: 0 })).status, 200);
+      if (status === "APPROVED") assert.equal((await h.req("final", `/${terminal.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 1 })).status, 200);
       const beforeState = await h.snapshot(terminal.id);
       assert.equal((await h.req("owner", "/" + terminal.id, "PATCH", { ...fields, expectedRevision: beforeState.revision })).status, 409);
       assert.deepEqual(await h.snapshot(terminal.id), beforeState);

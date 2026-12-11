@@ -1,3 +1,5 @@
+> **Final contract elaboration v1.2 - 10 December 2026.** The previously planned Final scope is implemented in candidate 2efbda8; independent review/acceptance remains pending. [Versioned design](../sprints/final-workflows-design.md) specifies exact API/status/event/permission and migration changes. [Final verification ledger](../evidence/final/verification.md) records executed results; the original v1.1 AC/STS and checkpoint claims below are preserved as history. All AC remain in scope. F-07 mutable no-revision decisions now409; safe DTOs expose reviewer display names and server-derived canDecide rather than internal assignment IDs. F-06 uses one scoped status/category aggregate; F-08 strictly parses zero or one supported status query.
+
 # F-08 — Permission-scoped status filtering (planned)
 
 Contract v1.1 · 24 Nov 2026 · TH-038 · pre-implementation design

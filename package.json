@@ -3,17 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "postinstall": "prisma generate",
-    "db:migrate": "prisma migrate deploy",
+    "db:migrate": "prisma migrate deploy && npm run db:upgrade-reviewers -- --apply",
     "db:seed": "node --env-file-if-exists=.env --import tsx server/src/seed.ts",
     "dev:api": "node --env-file-if-exists=.env --watch --import tsx server/src/index.ts",
     "dev:web": "vite",
     "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build",
     "start": "node --env-file-if-exists=.env dist/server/index.js",
     "test": "node --env-file-if-exists=.env --import tsx --test server/test/*.test.ts",
-    "test:e2e": "node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test"
+    "test:e2e": "node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test",
+    "db:upgrade-reviewers": "node --env-file-if-exists=.env --import tsx server/src/upgrade-reviewers-cli.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",

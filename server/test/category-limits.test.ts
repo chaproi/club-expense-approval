@@ -86,6 +86,7 @@ test("AC-L7-04/05 API: ordinary state, stale revision and workflow/history contr
   for (const terminal of [undefined, "APPROVED", "REJECTED"] as const) {
     const item = await h.create();
     if (terminal) assert.equal((await h.req("reviewer", `/${item.id}/decision`, "POST", { decision: terminal, ...(terminal === "REJECTED" ? { reason: "Synthetic final decision" } : {}), expectedRevision: 0 })).status, 200);
+    if (terminal === "APPROVED") assert.equal((await h.req("final", `/${item.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 1 })).status, 200);
     const baseline = await h.snapshot(item.id);
     assert.equal((await h.req("owner", `/${item.id}`, "PATCH", { ...oldFields, expectedRevision: baseline.revision })).status, 409);
     assert.deepEqual(await h.snapshot(item.id), baseline);
@@ -97,10 +98,11 @@ test("AC-L7-04/05 API: ordinary state, stale revision and workflow/history contr
   assert.equal(edited.status, 200);
   assert.equal((await h.req("owner", `/${item.id}/resubmit`, "POST", { expectedRevision: 2 })).status, 200);
   assert.equal((await h.req("reviewer", `/${item.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 3 })).status, 200);
+  assert.equal((await h.req("final", `/${item.id}/decision`, "POST", { decision: "APPROVED", expectedRevision: 4 })).status, 200);
   const final = await h.snapshot(item.id);
-  assert.equal(final.id, item.id); assert.equal(final.amountBaht, 100000); assert.equal(final.category, "TRAVEL"); assert.equal(final.revision, 4);
+  assert.equal(final.id, item.id); assert.equal(final.amountBaht, 100000); assert.equal(final.category, "TRAVEL"); assert.equal(final.revision, 5);
   assert.deepEqual(final.events.slice(0, 2), baseline.events);
-  assert.deepEqual(final.events.map(x => x.type), ["SUBMITTED", "RETURNED", "EDITED", "RESUBMITTED", "APPROVED"]);
+  assert.deepEqual(final.events.map(x => x.type), ["SUBMITTED", "RETURNED", "EDITED", "RESUBMITTED", "PENDING_FINAL_REVIEW", "APPROVED"]);
 });
 
 // Direct SQL probes always restore their savepoint before assertions or transaction completion.

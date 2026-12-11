@@ -29,6 +29,7 @@ export async function openLab7Harness(browser = false) {
     owner: { email: `lab7-owner-${marker}@example.test`, displayName: "Lab7 Owner", role: "REQUESTER" },
     other: { email: `lab7-other-${marker}@example.test`, displayName: "Lab7 Other", role: "REQUESTER" },
     reviewer: { email: browser ? `reviewer-${process.env.E2E_RUN_ID}@example.test` : `lab7-reviewer-${marker}@example.test`, displayName: "Lab7 Reviewer", role: "REVIEWER" },
+    final: { email: browser ? `final-${process.env.E2E_RUN_ID}@example.test` : `lab7-final-${marker}@example.test`, displayName: "Lab7 Final Reviewer", role: "REVIEWER" },
     outsider: { email: `lab7-outsider-${marker}@example.test`, displayName: "Lab7 Unassigned", role: "REVIEWER" },
   } as const;
   type Actor = keyof typeof actors;
@@ -75,7 +76,7 @@ export async function openLab7Harness(browser = false) {
     const passwordHash = await hash(password);
     await db.user.createMany({ data: Object.values(actors).map(a => ({ ...a, passwordHash })) });
     server = await new Promise<Server>((resolve, reject) => {
-      const s = createApp({ database: db, appOrigin: origin, defaultReviewerEmail: actors.reviewer.email }).listen(0, "127.0.0.1", () => resolve(s));
+      const s = createApp({ database: db, appOrigin: origin, defaultReviewerEmail: actors.reviewer.email, finalReviewerEmail: actors.final.email }).listen(0, "127.0.0.1", () => resolve(s));
       s.once("error", reject);
     });
     const address = server.address(); assert.ok(address && typeof address !== "string"); api = "http://127.0.0.1:" + address.port;

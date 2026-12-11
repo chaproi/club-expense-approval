@@ -1,0 +1,62 @@
+[
+  {
+    "log_timestamp": "2026-12-10T21:48:00.785507Z",
+    "result": {
+      "marker": "MLIVE_PREFLIGHT_V1",
+      "payload_sha256": "67997120282976c72e6b048225f58470d7c4bd5be67060e31c4126f71164fe18",
+      "started_at": "2026-12-10T21:48:00.216Z",
+      "status": "PASS",
+      "environment": {
+        "project": "cpe-se-course-2026",
+        "region": "asia-southeast1",
+        "job": "s981b09c9-migrate",
+        "execution": "s981b09c9-migrate-pmpkw",
+        "task_index": "0",
+        "attempt": "0",
+        "database_url_target_matches": true,
+        "database": "s981b09c9",
+        "cloud_sql_socket": "/cloudsql/cpe-se-course-2026:asia-southeast1:s981b09c9-pg"
+      },
+      "schema_ready": true,
+      "all_queries_succeeded": true,
+      "rollback_sql_acknowledged": true,
+      "rollback_event_observed": true,
+      "commit_event_observed": false,
+      "prisma_client_version": "6.19.3",
+      "database_identity": {
+        "database": "s981b09c9",
+        "schema": "public",
+        "unix_socket_connection": true
+      },
+      "transaction": {
+        "read_only": "on",
+        "isolation": "repeatable read",
+        "statement_timeout": "15s",
+        "lock_timeout": "2s"
+      },
+      "reviewers": [
+        {
+          "email": "reviewer1@example.test",
+          "account_exists": true,
+          "observed_role": "REVIEWER",
+          "reviewer_role_ok": true
+        },
+        {
+          "email": "reviewer2@example.test",
+          "account_exists": true,
+          "observed_role": "REVIEWER",
+          "reviewer_role_ok": true
+        }
+      ],
+      "configured_reviewers_ok": true,
+      "counts": {
+        "legacy_open_rows": "13",
+        "invalid_legacy_open_rows": "0",
+        "open_rows_awaiting_final_assignment": "0"
+      },
+      "violations": [],
+      "findings_pass": true,
+      "finished_at": "2026-12-10T21:48:00.783Z"
+    }
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "observed_at": "2026-12-10T21:47:49.218625+00:00",
+  "project": "cpe-se-course-2026",
+  "region": "asia-southeast1",
+  "job": "s981b09c9-migrate",
+  "cloud_sql": {
+    "connectionName": "cpe-se-course-2026:asia-southeast1:s981b09c9-pg",
+    "databaseVersion": "POSTGRES_16",
+    "name": "s981b09c9-pg",
+    "state": "RUNNABLE"
+  },
+  "job_spec_sha256": "52f62e92b4382bdb9c0b642bf9aba46ec06495317c670bbc953abab7f50b1ff4",
+  "job_config_sha256": "f7ed37444444714fb3bc4e6e5cdabc40da34b5d25cceeebb5914f049fae71c6a",
+  "job_generation": 10,
+  "job_uid": "b21bfa50-431b-424e-805d-4967d6cab18d",
+  "job_spec_redacted": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "591.0.0",
+          "run.googleapis.com/cloudsql-instances": "cpe-se-course-2026:asia-southeast1:s981b09c9-pg",
+          "run.googleapis.com/execution-environment": "gen2"
+        },
+        "labels": {
+          "client.knative.dev/nonce": "bim_ruj_zam"
+        }
+      },
+      "spec": {
+        "parallelism": 1,
+        "taskCount": 1,
+        "template": {
+          "spec": {
+            "containers": [
+              {
+                "args": [
+                  "-c",
+                  "npm run db:migrate"
+                ],
+                "command": [
+                  "sh"
+                ],
+                "env": [
+                  {
+                    "name": "DATABASE_URL",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "latest",
+                        "name": "s981b09c9-database-url"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ADMIN_PASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "latest",
+                        "name": "s981b09c9-admin-password"
+                      }
+                    }
+                  }
+                ],
+                "image": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s981b09c9/s981b09c9:c259afe45eb49311c1f7bb9e166c4443041b9b82",
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                }
+              }
+            ],
+            "maxRetries": 0,
+            "serviceAccountName": "s981b09c9-runner@cpe-se-course-2026.iam.gserviceaccount.com",
+            "timeoutSeconds": "600"
+          }
+        }
+      }
+    }
+  },
+  "image_digest": "sha256:39b2f58b6f6f715446632240edd407a4b54e87865dc2eb961f7840e3a2572544",
+  "image_index_digest": "sha256:4f5d6c40bafbbf959c27aea5541aef76a6d2a17400c733e209338aaafe9455c2",
+  "image_tag": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s981b09c9/s981b09c9:c259afe45eb49311c1f7bb9e166c4443041b9b82",
+  "status_excluded_from_fingerprint": true,
+  "job_status": {
+    "executionCount": 9,
+    "latestCreatedExecution": {
+      "completionStatus": "EXECUTION_SUCCEEDED",
+      "completionTimestamp": "2026-11-28T07:19:47.897229Z",
+      "creationTimestamp": "2026-11-28T07:19:18.460527Z",
+      "name": "s981b09c9-migrate-b9khk"
+    },
+    "observedGeneration": 10
+  },
+  "publication_note": "Sanitized selection from local snapshot; removed account and duplicated service/revision metadata. job_spec_redacted was already redacted during collection. Full original configuration fingerprint retained; it is not a hash of this sanitized JSON."
+}

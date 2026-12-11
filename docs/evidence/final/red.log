@@ -1,0 +1,225 @@
+✖ T-F07-01: missing, equal, nonexistent and non-reviewer final assignments fail with no writes (726.313434ms)
+✖ T-F07-02: only second approval finalizes; ordered events retain stage/revision and no private data (14.313807ms)
+✖ T-F07-03: current-stage controls, wrong principals, no-revision and Origin never mutate (62.567084ms)
+✖ T-F07-04: either current stage rejects with trimmed reason; invalid reasons are read-only (54.724998ms)
+✖ T-F07-05: return from either stage, save and resubmit resets stage1 and rejects old rounds (35.96775ms)
+✖ T-F07-06: parallel decisions at each stage append exactly one event (30.635703ms)
+✖ T-F08-02: malformed, duplicate and forged filters rejected, anonymous remains denied (9.23439ms)
+✖ T-F08-01/03/05: filters intersect owner/both-reviewer scope and preserve deterministic order (17.501096ms)
+✖ T-F06-05/06: only final approvals enter scoped per-category totals once (21.041514ms)
+✖ T-F07-07/NFR-02: complete workflow and summary survive new app/client; terminal legacy stays readable (15.097643ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1493.103939
+
+✖ failing tests:
+
+test at server/test/final-workflows.test.ts:1:3506
+✖ T-F07-01: missing, equal, nonexistent and non-reviewer final assignments fail with no writes (726.313434ms)
+  AssertionError [ERR_ASSERTION]: missing final reviewer
+  
+  201 !== 503
+  
+      at TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:58:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:4064
+✖ T-F07-02: only second approval finalizes; ordered events retain stage/revision and no private data (14.313807ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:64:39)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:4895
+✖ T-F07-03: current-stage controls, wrong principals, no-revision and Origin never mutate (62.567084ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 409
+  
+      at TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:75:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:5929
+✖ T-F07-04: either current stage rejects with trimmed reason; invalid reasons are read-only (54.724998ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:96:141)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:6823
+✖ T-F07-05: return from either stage, save and resubmit resets stage1 and rejects old rounds (35.96775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:106:51)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:7873
+✖ T-F07-06: parallel decisions at each stage append exactly one event (30.635703ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   404,
+  +   404
+  -   200,
+  -   409
+    ]
+  
+      at TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:116:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 200, 409 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:8331
+✖ T-F08-02: malformed, duplicate and forged filters rejected, anonymous remains denied (9.23439ms)
+  AssertionError [ERR_ASSERTION]: status=
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:123:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:8721
+✖ T-F08-01/03/05: filters intersect owner/both-reviewer scope and preserve deterministic order (17.501096ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'APPROVED'
+  - 'PENDING_FINAL_REVIEW'
+  
+      at first (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:51:170)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:127:52)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'APPROVED',
+    expected: 'PENDING_FINAL_REVIEW',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:9804
+✖ T-F06-05/06: only final approvals enter scoped per-category totals once (21.041514ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      counts: {
+  +     APPROVED: 2,
+  +     REJECTED: 1,
+  -     APPROVED: 0,
+  -     REJECTED: 0,
+        RETURNED: 0,
+  +     SUBMITTED: 4
+  -     SUBMITTED: 0
+      },
+  +   total: 7
+  -   total: 0
+    }
+  
+      at TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:144:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { counts: { SUBMITTED: 4, RETURNED: 0, APPROVED: 2, REJECTED: 1 }, total: 7 },
+    expected: { counts: { SUBMITTED: 0, RETURNED: 0, APPROVED: 0, REJECTED: 0 }, total: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at server/test/final-workflows.test.ts:1:11125
+✖ T-F07-07/NFR-02: complete workflow and summary survive new app/client; terminal legacy stays readable (15.097643ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'APPROVED'
+  - 'PENDING_FINAL_REVIEW'
+  
+      at first (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:51:170)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (/workspace/scratch/5d1de819b952/club-expense-approval/server/test/final-workflows.test.ts:157:41)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'APPROVED',
+    expected: 'PENDING_FINAL_REVIEW',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

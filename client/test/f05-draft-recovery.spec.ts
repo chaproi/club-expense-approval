@@ -12,18 +12,19 @@ const password = randomBytes(24).toString("hex");
 const ownerEmail = "f05-owner-" + runId + "@example.test";
 const otherEmail = "f05-other-" + runId + "@example.test";
 const reviewerEmail = "reviewer-" + runId + "@example.test";
-const emails = [ownerEmail, otherEmail, reviewerEmail];
+const finalEmail = "final-" + runId + "@example.test";
+const emails = [ownerEmail, otherEmail, reviewerEmail, finalEmail];
 const endpoint = "/api/expense-requests";
 
 type Fields = { title: string; category: "ACTIVITY" | "TRAVEL" | "EQUIPMENT"; amountBaht: number };
-type Expense = Fields & { id: string; revision: number; status: "RETURNED" | "SUBMITTED" | "APPROVED" | "REJECTED" };
+type Expense = Fields & { id: string; revision: number; status: "RETURNED" | "SUBMITTED" | "PENDING_FINAL_REVIEW" | "APPROVED" | "REJECTED" };
 type Write = { method: string; suffix: string; body: Record<string, unknown> };
 
 const startFields: Fields = { title: "Training expense", category: "ACTIVITY", amountBaht: 500 };
 const draftTitle = "Owner draft for training";
 const parallelTitle = "Newer saved training title";
 
-const test = base.extend<{ sessions: { owner: APIRequestContext; reviewer: APIRequestContext; other: APIRequestContext } }>({
+const test = base.extend<{ sessions: { owner: APIRequestContext; reviewer: APIRequestContext; final: APIRequestContext; other: APIRequestContext } }>({
   sessions: async ({ playwright, baseURL }, use) => {
     if (!baseURL) throw new Error("Project baseURL is required.");
     const origin = new URL(baseURL).origin;
@@ -36,7 +37,7 @@ const test = base.extend<{ sessions: { owner: APIRequestContext; reviewer: APIRe
       return context;
     }
     try {
-      await use({ owner: await apiSession(ownerEmail), reviewer: await apiSession(reviewerEmail), other: await apiSession(otherEmail) });
+      await use({ owner: await apiSession(ownerEmail), reviewer: await apiSession(reviewerEmail), final: await apiSession(finalEmail), other: await apiSession(otherEmail) });
     } finally {
       await Promise.all(contexts.map(context => context.dispose()));
     }
@@ -50,6 +51,7 @@ test.beforeAll(async () => {
       { email: ownerEmail, displayName: "Draft Requester", role: "REQUESTER", passwordHash },
       { email: otherEmail, displayName: "Other Requester", role: "REQUESTER", passwordHash },
       { email: reviewerEmail, displayName: "Draft Reviewer", role: "REVIEWER", passwordHash },
+      { email: finalEmail, displayName: "Draft Final Reviewer", role: "REVIEWER", passwordHash },
     ],
   });
 });
@@ -268,7 +270,7 @@ test("T-F05-08b Discard keeps latest saved fields and performs no mutation", asy
   expect(await snapshot(item.id)).toEqual(before);
 });
 
-for (const status of ["SUBMITTED", "APPROVED"] as const) {
+for (const status of ["SUBMITTED", "PENDING_FINAL_REVIEW", "APPROVED"] as const) {
   test("T-F05-09a shows read-only draft when the latest state is " + status, async ({ page, sessions }) => {
     const item = await createReturned(sessions.owner, sessions.reviewer);
     await login(page);
@@ -278,9 +280,13 @@ for (const status of ["SUBMITTED", "APPROVED"] as const) {
     const resubmitted = await sessions.owner.post(endpoint + "/" + item.id + "/resubmit", { data: { expectedRevision: item.revision } });
     expect(resubmitted.status()).toBe(200);
     const round: Expense = await resubmitted.json();
-    if (status === "APPROVED") {
-      const decided = await sessions.reviewer.post(endpoint + "/" + item.id + "/decision", { data: { decision: status, expectedRevision: round.revision } });
+    if (status !== "SUBMITTED") {
+      const decided = await sessions.reviewer.post(endpoint + "/" + item.id + "/decision", { data: { decision: "APPROVED", expectedRevision: round.revision } });
       expect(decided.status()).toBe(200);
+      if (status === "APPROVED") {
+        const final = await sessions.final.post(endpoint + "/" + item.id + "/decision", { data: { decision: "APPROVED", expectedRevision: round.revision + 1 } });
+        expect(final.status()).toBe(200);
+      }
     }
     const before = await snapshot(item.id);
     const refreshed = page.waitForResponse(r => responseMatches(r, endpoint + "/" + item.id));
