@@ -1,0 +1,11 @@
+✔ STARTUP-MAINT: real entrypoint serves maintenance without DB access (unreachable URL) (589.9579ms)
+✔ STARTUP-MAINT: real entrypoint serves maintenance without DB access (no URL) (470.8202ms)
+✔ STARTUP-NORMAL: unreachable DB fails before real entrypoint exposes HTTP (436.8518ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6739.5857

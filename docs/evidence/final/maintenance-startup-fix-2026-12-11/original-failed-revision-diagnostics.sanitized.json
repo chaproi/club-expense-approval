@@ -1,0 +1,32 @@
+{
+  "revision": "s981b09c9-00010-72k",
+  "read_only": true,
+  "raw_log_payloads_saved": false,
+  "observed_at_utc": "2026-12-11T07:36:36.467835+00:00",
+  "diagnostics": [
+    {
+      "timestamp": "2026-12-11T07:32:27.012380Z",
+      "severity": null,
+      "classifiers": [
+        "PRISMA_INITIALIZATION_ERROR"
+      ]
+    },
+    {
+      "timestamp": "2026-12-11T07:32:27.012385Z",
+      "severity": null,
+      "classifiers": [
+        "PRISMA_CONNECTION_UNREACHABLE_P1001"
+      ]
+    },
+    {
+      "timestamp": "2026-12-11T07:32:27.514900Z",
+      "severity": "ERROR",
+      "classifiers": [
+        "CLOUD_RUN_STARTUP_PROBE_FAILED"
+      ]
+    }
+  ],
+  "entry_count": 24,
+  "status": "READ COMPLETED",
+  "source_selected_log_sha256": "e8b96614c1e793b63aac6ebd604d61b8196f2b638d63a95e5e7ea2f8875009fd"
+}

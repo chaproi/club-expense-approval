@@ -1,0 +1,29 @@
+{
+  "release_sha": "62492d4f470bcd06354c05b8c3792a0a4cf7f41b",
+  "run_id": 48736549415,
+  "deploy_job_id": 149819597627,
+  "job_url": "https://github.com/chaproi/club-expense-approval/actions/runs/48736549415/job/149819597627",
+  "conclusion": "failure",
+  "failed_steps": [
+    "Pause application access during the schema upgrade"
+  ],
+  "skipped_steps": [
+    "Run the required database migration",
+    "Deploy to Cloud Run",
+    "Summary"
+  ],
+  "full_log_sha256": "9941b3a0fd1edb4c0169501d7cec6eb1a0d8e60e37c9e4536c0ed4709d5e7c91",
+  "selected_diagnostics": [
+    "2026-12-11T07:32:23.5921674Z Creating Revision.......................................................................................................................................done",
+    "2026-12-11T07:32:28.3912036Z Routing traffic....................................................failed",
+    "2026-12-11T07:32:28.3912438Z Deployment failed",
+    "2026-12-11T07:32:28.4007605Z ERROR: (gcloud.run.deploy) The user-provided container failed to start and listen on the port defined provided by the PORT=8080 environment variable within the allocated timeout. This can happen when the container port is misconfigured or if the timeout is too short. The health check timeout can be extended. Logs for this revision might contain more information.",
+    "2026-12-11T07:32:28.4011515Z Logs URL: https://console.cloud.google.com/logs/viewer?project=cpe-se-course-2026&resource=cloud_run_revision/service_name/s981b09c9/revision_name/s981b09c9-00010-72k&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22s981b09c9%22%0Aresource.labels.revision_name%3D%22s981b09c9-00010-72k%22 ",
+    "2026-12-11T07:32:28.4013276Z For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start",
+    "2026-12-11T07:32:28.5366970Z ##[error]Process completed with exit code 1."
+  ],
+  "revision_names": [
+    "s981b09c9-00010-72k"
+  ],
+  "execution_ids_seen_in_log": []
+}

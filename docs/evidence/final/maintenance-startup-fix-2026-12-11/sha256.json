@@ -1,0 +1,18 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "build.log": "c2be3290975d20301857e9f7eaf00faa6de443f92ddf710b2349dd0cee209c32",
+    "cloud-diagnostics.sanitized.json": "5a8c1b23e6f5d4ca2fa320b008ebc3625ef6284c19af5900ba5951bd0d99c32a",
+    "cloud-sql-recent-operations.sanitized.json": "166a3bdcc2fd32199ee9b76f11b7f690df374ffc5ff2f5cc06e3b724e4fa01d9",
+    "local-checks.json": "a5305b27e9ea8cb3359192900c13a0e3b819510f51f6d3d0949628a9c8ca4b82",
+    "original-deploy-failure-proof.json": "755dbde13c112db1c7f9e992562def17854336fa9cbcf1757d55ddd2e30e64fd",
+    "original-failed-revision-diagnostics.sanitized.json": "7c9b78e514de63203f5a3450db9b9d2bad6c69dd761108490fb45678c8caa0f0",
+    "original-source-manifest.json": "08012bbe865d82597503ec0cf4b9ba697764344760477b2302f4b02a58c92002",
+    "original-verdict.json": "16d4f2bef590721292f012e3d2622856d6c6c402f79badbc9532d7ae205df9d5",
+    "README.md": "70d001311f5b4400a5856e0e9127277bb8835c511382d4b27da428c8bcdf3b65",
+    "related-tests.log": "69b069b590a98bd9e3aae545a08baa003154a76cf91628b1a7d6222b07402e40",
+    "startup-green.log": "98d097ae1bd8e91b2a1ef55998eec5c556f23f04843aca43aa18391e915d4be0",
+    "startup-red.log": "4ad9395462b8b66ec818496a2b4247ec282946392a941805b4f1ad6d4ce634d6",
+    "verification.json": "606bfa972ee0ec513e588ce3df995465c257272ecd00cb2ca45299eb15bd7bfa"
+  }
+}
